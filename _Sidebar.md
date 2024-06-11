@@ -3,11 +3,11 @@
 * #### [Einleitung](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einleitung)
 * #### [Vorbereitung](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#vorbereitung)
 * #### [Einrichtung von MQTT in Home Assistant](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einrichtung-von-mqtt-in-home-assistant)
-## [Nulleinspeisung mit einem Hoymiles-Wechselrichter](https://github.com/z-master42/solarflow/wiki/Nulleinspeisung-mit-einem-Hoymiles%E2%80%90Wechselrichter)
+### [Nulleinspeisung mit einem Hoymiles-Wechselrichter](https://github.com/z-master42/solarflow/wiki/Nulleinspeisung-mit-einem-Hoymiles%E2%80%90Wechselrichter)
 
 ## [Startpage](https://github.com/z-master42/solarflow/wiki/Home-(English))
 ### [Integrating SolarFlow into Home Assistant](https://github.com/z-master42/solarflow/wiki/Integration-into-Home-Assistant)
 * #### [Introduction](https://github.com/z-master42/solarflow/wiki/Integration-into-Home-Assistant#introduction)
 * #### [Preparation](https://github.com/z-master42/solarflow/wiki/Integration-into-Home-Assistant#preparation)
 * #### [Setting up MQTT in Home Assistant](https://github.com/z-master42/solarflow/wiki/Integration-into-Home-Assistant#setting-up-mqtt-in-home-assistant)
-## [Zero feed with a Hoymiles inverter](https://github.com/z-master42/solarflow/wiki/Zero-feed-with-a-Hoymiles-inverter)
+### [Zero feed with a Hoymiles inverter](https://github.com/z-master42/solarflow/wiki/Zero-feed-with-a-Hoymiles-inverter)

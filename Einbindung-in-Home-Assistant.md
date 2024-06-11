@@ -115,7 +115,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
       + Der Anfang ist bei beiden Möglichkeiten gleich.
       + Zunächst muss die Brücke zum Zendure-Broker aufgebaut werden. Hiefür müsst ihr auf das `share`-Verzeichnis eures Home Assistant zugreifen. Über das File Editor-Addon ist dies z. B. nicht möglich. Über dieses habt ihr nämlich nur Zugriff auf das `config`-Verzeichnis. Ihr könnt dies über das Samba-Addon machen. Wir gehen an dieser Stelle aber den Weg über das Terminal & SSH-Addon. Welches ihr hierfür natürlich installieren müsst. Erstellt zunächst eine Datei mit folgendem Inhalt. Wie die Datei heißt ist völlig egal und welchen Editor oder welches Textverarbeitungsprogramm ihr dafür nutzt ebenfalls.
       + Erstellt eine neue Textdatei.
-      + Fügt folgenden [Inhalt](zendure.conf) ein:
+      + Fügt folgenden [Inhalt](https://github.com/z-master42/solarflow/blob/main/zendure.conf) ein:
         
         ```
         connection zendure-broker

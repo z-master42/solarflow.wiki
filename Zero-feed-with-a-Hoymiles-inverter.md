@@ -1,5 +1,5 @@
 ## Zero feed with a Hoymiles inverter
-I realised the zero feed for myself as a [script](script.yaml)[^1] in Home Assistant, which is called via an [automation](automation.yaml) at a set interval.
+I realised the zero feed for myself as a [script](https://github.com/z-master42/solarflow/blob/main/script.yaml)[^1] in Home Assistant, which is called via an [automation](https://github.com/z-master42/solarflow/blob/main/automation.yaml) at a set interval.
 Five seconds has proven to be a good interval.
 
 For the whole thing to work, the script needs to know your home consumption, i.e. what your electricity meter is measuring. Some use a [Shelly EM 3](https://www.shelly.com/de/products/shop/shelly-3em-1) for this. However, there are various other sensors that work on the same principle. The main thing is that you can integrate them into Home Assistant.

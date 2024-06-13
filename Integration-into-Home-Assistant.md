@@ -115,7 +115,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
       + The beginning is the same for both options.
       + First, the bridge to the Zendure broker must be established. To do this, you must access the `share` directory of your Home Assistant. This is not possible via the File Editor Addon, for example. You only have access to the `config` directory. You can do this via the Samba addon. At this point, however, we will use the Terminal & SSH Addon. Of course, you have to install it for this. First create a file with the following content. It doesn't matter what the file is called and which editor or text processing programme you use for it.
       + Create a new text file.
-      + Insert the following [content](zendure.conf):
+      + Insert the following [content](https://github.com/z-master42/solarflow/blob/main/zendure.conf):
         
         ```
         connection zendure-broker
@@ -162,7 +162,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
         scene: !include scenes.yaml
         ```
         **Note**: The block does not have to look exactly like this. Here, too, it depends on how far you have already gone in Home Assistant. If I remember correctly, however, at least one `!include` line should already be present.
-      + Create a new file `mqtt.yaml` and insert [content](mqtt.yaml) below.
+      + Create a new file `mqtt.yaml` and insert [content](https://github.com/z-master42/solarflow/blob/main/mqtt.yaml) below.
       + Replace everything between <> **including the <>** with your own data. There must be no more <>.
         
         ```yaml
@@ -732,4 +732,4 @@ Depending on how far you have gone in Home Assistant, there are now several ways
 
 
 
-[^1]: The only "solution" I know of so far is to suppress the corresponding [Warning](warning.yaml). 
+[^1]: The only "solution" I know of so far is to suppress the corresponding [Warning](https://github.com/z-master42/solarflow/blob/main/warning.yaml). 

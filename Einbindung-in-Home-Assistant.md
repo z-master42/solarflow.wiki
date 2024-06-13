@@ -732,4 +732,4 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
 
 
 
-[^1]: Als "Lösung" ist mir hier bisher nur bekannt, die entsprechende [Warning](warning.yaml) zu unterdrücken. 
+[^1]: Als "Lösung" ist mir hier bisher nur bekannt, die entsprechende [Warning](https://github.com/z-master42/solarflow/blob/main/warning.yaml) zu unterdrücken. 

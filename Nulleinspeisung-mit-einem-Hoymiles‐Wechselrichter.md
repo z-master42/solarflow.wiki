@@ -1,5 +1,5 @@
 ## Nulleinspeisung mit einem Hoymiles-Wechselrichter
-Die Nulleinspeisung habe ich für mich als [Skript](script.yaml)[^1] in Home Assistant realisiert, welches über eine [Automatisierung](automation.yaml) in einem festgelegten Intervall aufgerufen wird.
+Die Nulleinspeisung habe ich für mich als [Skript](https://github.com/z-master42/solarflow/blob/main/script.yaml)[^1] in Home Assistant realisiert, welches über eine [Automatisierung](https://github.com/z-master42/solarflow/blob/main/automation.yaml) in einem festgelegten Intervall aufgerufen wird.
 Fünf Sekunden haben sich hierbei als gutes Intervall bewiesen.
 
 Damit das ganze funktioniert, muss das Skript euren Hausverbrauch kennen, spich das, was euer Stromzähler misst. Einige nutzen hierfür einen [Shelly EM 3](https://www.shelly.com/de/products/shop/shelly-3em-1). Es gibt aber noch diverse weitere Sensoren die nach dem gleichen Prinzip arbeiten. Hauptsache ist, ihr könnt sie in Home Assistant integrieren.

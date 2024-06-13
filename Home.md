@@ -1,5 +1,3 @@
-# **Das Wiki ist noch _work in progress_ bitte weiterhin auf die Readme zurückgreifen**
-
 # Zendure SolarFlow
 Dies ist mein Versuch, meine gemachten Erfahrungen im Hinblick auf die Einbindung des Zendure SolarFlow-Systems, bestehend aus PV-Hub ZDSPV1200 und Energiespeicher AB1000, in das Heimautomatisierungsökosystem Home Assistant, zugänglich zu machen. Das ganze funktioniert natürlich auch mit dem PV-Hub ZDHUB2000 und dem Energiespeicher AB2000. Für das Komplettsystem AIO 2400 stellt Zendure aktuell noch keine Daten über MQTT bereit.
 ### Einbinden in Home Assistant

@@ -614,7 +614,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
             - platform: template
               value_template: >-
                 {{ (as_timestamp(now()) -
-                as_timestamp(states.sensor.solarflow_solar_input_power_input_power.last_changed))
+                as_timestamp(states.sensor.solarflow_solar_input_power.last_changed))
                 > 3 }}
               id: solarInputPower
             - platform: template

@@ -82,7 +82,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           
         Aktuell verfügbar sind folgende Sensoren und Schalter:
 
-          | Field | Description | device_class | Automatic discovery (2. iii.)
+          | Field | Description | device_class | Automatic discovery (2. iii.) |
           | -------- | -------- | -------- | -------- |
           | electricLevel | Device battery percentage | sensor | yes |
           | remainOutTime | Remaining discharge time | sensor | yes |
@@ -108,6 +108,16 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           | autoRecover | Automatic recovery of bypass mode settings (0: off 1: on) | switch | yes |
           | sn | Hub serial number | sensor | no |
         
+          Spezielle Hyper 2000 und Ace 1500 Sensoren und Schalter:
+
+          | Field | Description | device_class | Automatic discovery (2. iii.) |
+          | -------- | -------- | -------- | -------- |
+          | gridInputPower | grid input power | sensor | yes |
+          | acOutputPower | ac output power (Hyper 2000) | sensor | yes |
+          | dcOutputPower | dc output power (Ace 1500) | sensor | yes |
+          | acSwitch | ac switch | switch | yes |
+          | dcSwitch | dc switch (Ace 1500) | switch | yes |
+
         **Hinweis**: Die Sensoren, welche als Schalter angeben sind, nutzen dies nur zur Informationsdarstellung. Über den Schalter lässt sich die Funktion nicht ein- oder ausschalten.
 
 

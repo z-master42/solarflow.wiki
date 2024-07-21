@@ -153,10 +153,11 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
    3. **Automatische Einfügung**
       
       Damit Home Assistant die Sensoren und Schalter automatisch erstellt, muss es wissen wie diese aufgebaut sind. Zudem gibt es seitens Home Assistant Vorgaben, wie die Topics aussehen müssen damit dies funktioniert.
-      Ergänzt hierzu in euer `zendure.conf` einfach noch eine Zeile mit:
+      Ergänzt hierzu in euer `zendure.conf` einfach noch zwei weitere Zeilen mit:
       
       ```
       topic # in 0 homeassistant/sensor/<appKey>/ <appKey>/sensor/device/
+      topic # in 0 homeassistant/switch/<appKey>/ <appKey>/switch/device/
       ```
       Macht nun oben da weiter, wo ihr eben hierhin abgesprungen seit.
    5. **Manuelle Einfügung**

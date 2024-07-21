@@ -606,8 +606,8 @@ Depending on how far you have gone in Home Assistant, there are now several ways
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
 
-           # To be added to the other switches
-           - unique_id: "<deviceID>acSwitch"
+            # To be added to the other switches
+            - unique_id: "<deviceID>acSwitch"
               state_topic: "<appKey>/<deviceID>/state"
               state_off: false
               command_topic: "<appKey>/<deviceID>/acSwitch/set"
@@ -623,8 +623,8 @@ Depending on how far you have gone in Home Assistant, there are now several ways
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
 
-           # Ace 1500 only
-           - unique_id: "<deviceID>dcSwitch"
+            # Ace 1500 only
+            - unique_id: "<deviceID>dcSwitch"
               state_topic: "<appKey>/<deviceID>/state"
               state_off: false
               command_topic: "<appKey>/<deviceID>/dcSwitch/set"

@@ -583,7 +583,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
               state_class: "measurement"
               device: 
                 name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
+                identifiers: "<EurePVHubSeriennummer>"
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
 
@@ -602,7 +602,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
               state_class: "measurement"
               device: 
                 name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
+                identifiers: "<EurePVHubSeriennummer>"
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
 

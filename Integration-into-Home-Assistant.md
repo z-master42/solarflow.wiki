@@ -587,7 +587,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
 
-            # Nur Ace 1500
+            # Ace 1500 only
             - name: "DC Output Power"
               unique_id: "<deviceID>dcOutputPower"
               state_topic: "<appKey>/<deviceID>/state"

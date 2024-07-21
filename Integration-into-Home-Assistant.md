@@ -153,10 +153,11 @@ Depending on how far you have gone in Home Assistant, there are now several ways
    3. **Automatic insertion**
       
       In order for Home Assistant to automatically create the sensors and switches, it must know how they are structured. Home Assistant also has specifications as to how the topics must look for this to work.
-      Simply add another line to your `zendure.conf` with:
+      Simply add two more lines to your `zendure.conf` with:
       
       ```
       topic # in 0 homeassistant/sensor/<appKey>/ <appKey>/sensor/device/
+      topic # in 0 homeassistant/switch/<appKey>/ <appKey>/switch/device/
       ```
       Now continue upstairs from where you just jumped off.
    4. **Manual insertion**

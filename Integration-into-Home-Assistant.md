@@ -108,6 +108,16 @@ Depending on how far you have gone in Home Assistant, there are now several ways
           | autoRecover | Automatic recovery of bypass mode settings (0: off 1: on) | switch | yes |
           | sn | Hub serial number | sensor | no |
         
+          Special Hyper 2000 and Ace 1500 sensors and switches:
+
+          | Field | Description | device_class | Automatic discovery (2. iii.) |
+          | -------- | -------- | -------- | -------- |
+          | gridInputPower | grid input power | sensor | yes |
+          | acOutputPower | ac output power (Hyper 2000) | sensor | yes |
+          | dcOutputPower | dc output power (Ace 1500) | sensor | yes |
+          | acSwitch | ac switch | switch | yes |
+          | dcSwitch | dc switch (Ace 1500) | switch | yes |
+
         ***Note**: The sensors that are specified as switches are only used to display information. The function cannot be switched on or off via the switch.
 
 

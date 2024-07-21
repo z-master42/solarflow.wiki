@@ -547,6 +547,99 @@ Depending on how far you have gone in Home Assistant, there are now several ways
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
         ```
+      + If necessary for Hyper 2000 and Ace 1500 then additionally:
+        ```yaml
+            # To be added to the other sensors
+            - name: "Grid Input Power"
+              unique_id: "<deviceID>gridInputPower"
+              state_topic: "<appKey>/<deviceID>/state"
+               value_template: >
+                 {% if states('sensor.solarflow_grid_input_power') not in ['unknown'] %}
+                   {{ int(value_json.gridInputPower, 0) }}
+                 {% else %}
+                   {{ int(0) }}
+                 {% endif %}
+              unit_of_measurement: "W"
+              device_class: "power"
+              state_class: "measurement"
+              device: 
+                name: "SolarFlow"
+                identifiers: "<YourPVHubSerialNumber>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+            
+            # Hyper 2000 only
+            - name: "AC Output Power"
+              unique_id: "<deviceID>acOutputPower"
+              state_topic: "<appKey>/<deviceID>/state"
+               value_template: >
+                 {% if states('sensor.solarflow_ac_output_power') not in ['unknown'] %}
+                   {{ int(value_json.acOutputPower, 0) }}
+                 {% else %}
+                   {{ int(0) }}
+                 {% endif %}
+              unit_of_measurement: "W"
+              device_class: "power"
+              state_class: "measurement"
+              device: 
+                name: "SolarFlow"
+                identifiers: "<YourPVHubSerialNumber>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+
+            # Nur Ace 1500
+            - name: "DC Output Power"
+              unique_id: "<deviceID>dcOutputPower"
+              state_topic: "<appKey>/<deviceID>/state"
+               value_template: >
+                 {% if states('sensor.solarflow_dc_output_power') not in ['unknown'] %}
+                   {{ int(value_json.dcOutputPower, 0) }}
+                 {% else %}
+                   {{ int(0) }}
+                 {% endif %}
+              unit_of_measurement: "W"
+              device_class: "power"
+              state_class: "measurement"
+              device: 
+                name: "SolarFlow"
+                identifiers: "<YourPVHubSerialNumber>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+
+           # To be added to the other switches
+           - unique_id: "<deviceID>acSwitch"
+              state_topic: "<appKey>/<deviceID>/state"
+              state_off: false
+              command_topic: "<appKey>/<deviceID>/acSwitch/set"
+              name: "AC Switch"
+              device_class: "switch"
+              value_template: "{{ value_json.acSwitch | default('') }}"
+              payload_on: true
+              payload_off: false
+              state_on: true
+              device: 
+                name: "SolarFlow"
+                identifiers: "<YourPVHubSerialNumber>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+
+           # Ace 1500 only
+           - unique_id: "<deviceID>dcSwitch"
+              state_topic: "<appKey>/<deviceID>/state"
+              state_off: false
+              command_topic: "<appKey>/<deviceID>/dcSwitch/set"
+              name: "DC Switch"
+              device_class: "switch"
+              value_template: "{{ value_json.dcSwitch | default('') }}"
+              payload_on: true
+              payload_off: false
+              state_on: true
+              device: 
+                name: "SolarFlow"
+                identifiers: "<YourPVHubSerialNumber>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+        ```
       + Save the file.
       + Open the developer tools and check whether your configuration is error-free, then restart Home Assistant.
       + If you make further changes to this sensor and switch configuration, add or remove something, it is sufficient to click on _Manually configured MQTT entities_ in the _Reload YAML configuration_ area.

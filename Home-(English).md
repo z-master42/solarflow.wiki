@@ -1,5 +1,5 @@
 # Zendure SolarFlow
-This is my attempt to make available my made experiences regarding the integration of the Zendure SolarFlow system, consisting of PV hub ZDSPV1200 and energy storage AB1000, into the home automation ecosystem Home Assistant. Of course, the whole thing also works with the ZDHUB2000 PV hub and the AB2000 energy storage system. Zendure does not currently provide any data via MQTT for the complete AIO 2400 system.
+This is my attempt to share my experience of integrating the Zendure SolarFlow system, consisting of the Hub 1200 and AB1000 energy storage unit, into the Home Assistant home automation ecosystem. Of course, the whole thing also works with the Hub 2000 and the AB2000 energy storage unit, as well as the Hyper 2000 and the Ace 1500. The complete AIO 2400 system can also be integrated.
 ### Integration with Home Assistant
 In the next chapter [here](https://github.com/z-master42/solarflow/wiki/Integration-into-Home-Assistant), I will try to describe you how to integrate the SolarFlow system into Home Assistant.
 ### Use in conjunction with a Hoymiles inverter

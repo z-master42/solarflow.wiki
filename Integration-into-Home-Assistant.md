@@ -118,7 +118,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
           | acSwitch | ac switch | switch | yes |
           | dcSwitch | dc switch (Ace 1500) | switch | yes |
 
-        ***Note**: The sensors that are specified as switches are only used to display information. The function cannot be switched on or off via the switch.
+        ***Note**: The sensors that are specified as switches are only used to display information. The function cannot be switched on or off via the switch. In addition, all sensors are named from the hub's perspective. This can lead to confusion, because `outputPackPower` is the power that goes into the batteries and `packInputPower` is the power that is taken from the batteries.
 
 
    2. **Same start**

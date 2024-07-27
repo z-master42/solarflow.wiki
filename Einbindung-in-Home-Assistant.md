@@ -118,7 +118,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           | acSwitch | ac switch | switch | yes |
           | dcSwitch | dc switch (Ace 1500) | switch | yes |
 
-        **Hinweis**: Die Sensoren, welche als Schalter angeben sind, nutzen dies nur zur Informationsdarstellung. Über den Schalter lässt sich die Funktion nicht ein- oder ausschalten.
+        **Hinweis**: Die Sensoren, welche als Schalter angeben sind, nutzen dies nur zur Informationsdarstellung. Über den Schalter lässt sich die Funktion nicht ein- oder ausschalten. Zudem sind alle Sensoren aus Sicht des Hubs benannt. Dies kann schon mal zu Verwirrungen führen, denn `outputPackPower` ist die Leistung, die in die Batterien geht und `packInputPower` die Leistung, die aus den Batterien entommen wird.
 
 
    2. **Gleicher Start**

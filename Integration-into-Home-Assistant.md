@@ -706,36 +706,36 @@ Depending on how far you have gone in Home Assistant, there are now several ways
             - platform: template
               value_template: >-
                 {{ (as_timestamp(now()) -
-                as_timestamp(states.sensor.solarflow_pack_input_power.last_changed)) > 3
+                as_timestamp(states.sensor.solarflow_pack_input_power.last_changed)) > 180
                 }}
               id: packInputPower
             - platform: template
               value_template: >-
                 {{ (as_timestamp(now()) -
-                as_timestamp(states.sensor.solarflow_output_pack_power.last_changed)) > 3
+                as_timestamp(states.sensor.solarflow_output_pack_power.last_changed)) > 180
                 }}
               id: outputPackPower
             - platform: template
               value_template: >-
                 {{ (as_timestamp(now()) -
                 as_timestamp(states.sensor.solarflow_solar_input_power.last_changed))
-                > 3 }}
+                > 180 }}
               id: solarInputPower
             - platform: template
               value_template: >-
                 {{ (as_timestamp(now()) -
-                as_timestamp(states.sensor.solarflow_output_home_power.last_changed)) > 3
+                as_timestamp(states.sensor.solarflow_output_home_power.last_changed)) > 180
                 }}
               id: outputHomePower
             - platform: template
               value_template: >-
                 {{ (as_timestamp(now()) -
-                as_timestamp(states.sensor.solarflow_solar_power_1.last_changed)) > 3 }}
+                as_timestamp(states.sensor.solarflow_solar_power_1.last_changed)) > 180 }}
               id: solarPower1
             - platform: template
               value_template: >-
                 {{ (as_timestamp(now()) -
-                as_timestamp(states.sensor.solarflow_solar_power_2.last_changed)) > 3 }}
+                as_timestamp(states.sensor.solarflow_solar_power_2.last_changed)) > 180 }}
               id: solarPower2
           condition: []
           action:

@@ -161,7 +161,8 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
       topic # in 0 homeassistant/sensor/<appKey>/ <appKey>/sensor/device/
       topic # in 0 homeassistant/switch/<appKey>/ <appKey>/switch/device/
       ```
-     **Hinweis**: Es werden euch hierdurch nur Entitäten/Sensoren angelegt. Es wird kein dediziertes Gerät angelegt, welches die Entitäten/Sensoren enhält. D. h. ihr findet die einzelnen Entitäten nur wenn ihr diese über ihren jeweiligen Namen sucht.
+      **Hinweis**: Es werden euch hierdurch nur Entitäten/Sensoren angelegt. Es wird kein dediziertes Gerät angelegt, welches die Entitäten/Sensoren enhält. D. h. ihr findet die einzelnen Entitäten nur wenn ihr diese über ihren jeweiligen Namen sucht.
+
       Macht nun oben da weiter, wo ihr eben hierhin abgesprungen seit.
    5. **Manuelle Einfügung**
 

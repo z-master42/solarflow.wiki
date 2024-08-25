@@ -56,6 +56,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
    + Damit auch Daten reinkommen müsst ihr wie eingangs erwähnt, noch ein Topic abonnieren. Dies geschieht hier in dem ihr auf der Konfigurationsseite _Enable Discovery_ aktiviert und als _Discovery prefix_ euren `appKey` eintragt.
      
      ![grafik](https://github.com/z-master42/solarflow/assets/66380371/769a98f3-8786-42c3-8cc5-0d761df5aee7)
+
      **Hinweis**: Es werden euch hierdurch nur Entitäten/Sensoren angelegt. Es wird kein dediziertes Gerät angelegt, welches die Entitäten/Sensoren enhält.
 2. **Option: Ihr nutzt bereits einen MQTT-Broker in Home Assistant**
    

@@ -56,6 +56,8 @@ Depending on how far you have gone in Home Assistant, there are now several ways
    + In order for data to come in, you have to subscribe to a topic, as mentioned at the beginning. This is done here by activating _Enable Discovery_ on the configuration page and entering your `appKey` as _Discovery prefix_..
      
      ![grafik](https://github.com/z-master42/solarflow/assets/66380371/769a98f3-8786-42c3-8cc5-0d761df5aee7)
+
+     **Note**: This will only create entities/sensors for you. No dedicated device containing the entities/sensors will be created.
 2. **Option: You already use an MQTT broker in Home Assistant**
    
    If you have already gained experience with MQTT, e.g. because you have connected sensors or sockets with Home Assistant via it, it is very likely that you have installed the Mosquitto broker add-on and configured the MQTT integration for the connection with it.
@@ -159,6 +161,8 @@ Depending on how far you have gone in Home Assistant, there are now several ways
       topic # in 0 homeassistant/sensor/<appKey>/ <appKey>/sensor/device/
       topic # in 0 homeassistant/switch/<appKey>/ <appKey>/switch/device/
       ```
+      **Note**: This will only create entities/sensors for you. No dedicated device containing the entities/sensors will be created. This means that you will only find the individual entities if you search for them by their respective names.
+
       Now continue upstairs from where you just jumped off.
    4. **Manual insertion**
 

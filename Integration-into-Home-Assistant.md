@@ -68,7 +68,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
    There are two ways to proceed. Either you let Home Assistant create all available sensors automatically or you add them manually. First of all: I added mine manually, so I had the option of adapting them at the same time.
    1. **Check beforehand**
       + In order to check whether the Zendure broker is transmitting data from your SolarFlow at all, you can use the programme [MQTT-Explorer](http://mqtt-explorer.com/), which is available for the most common operating systems.
-      + Create a new connection with your access data (`appKey`, `appSecret`) as shown in the screenshot.
+      + Create a new connection with your access data (`appKey`, `appSecret`, `mqttUrl`) as shown in the screenshot.
 
         ![grafik](https://github.com/z-master42/solarflow/assets/66380371/f4555568-a65c-43a1-8c8a-e6fdbb46bb96)
       + Under Advanced (button) you must then subscribe to your `appKey` as a topic, i.e. add it as a new subscription --> `appKey/#`.
@@ -131,7 +131,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
         
         ```
         connection zendure-broker
-        address mqtt.zen-iot.com:1883
+        address <mqttUrl>:1883
         remote_username <appKey>
         remote_password <appSecret>
         remote_clientid <appKey>

@@ -825,6 +825,8 @@ Depending on how far you have gone in Home Assistant, there are now several ways
           mode: single
           ```
         + I have added `state_class: measurement` to _Solar Input Power_, _Pack Input Power_, _Output Pack Power_ and _Output Home Power_ so that Home Assistant can also calculate with these. I don't know if this is really necessary at the moment. However, in order to be able to use the values in the energy dashboard, they still have to be integrated into a consumption value (power times time). For this purpose, there is the _Riemann Sum Integral Sensor_ in the Help section of Home Assistant. I have set the method to `Left` and the metric prefix to `Kilo`. Once you have run through a few values, you can use them in the Energy Dashboard.
+
+           ![grafik](https://github.com/user-attachments/assets/08121590-b521-4d8f-95bb-24d62a4d5b18)
         + _Output Limit_ and _Input Limit_ have been given the `unit_of_measurement: "W"`.
         + _Remain Input Time_ and _Remain Out Time_ have been given the `device_class: "duration"`. The transmitted value is the respective duration in minutes, so that the `unit_of_measurement: "min"` is. Due to the `device_class`, Home Assistant automatically converts this into a time specification in h:min:s.
         + _SOC Set_ is already specified by Zendure with `unit_of_measurement: "%"`, but the sensor then delivers e.g. 1000 % if the upper charge limit is 100 %. I have no idea why this should be the case. I have divided the value accordingly by 10.

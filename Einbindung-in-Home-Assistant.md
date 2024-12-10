@@ -149,7 +149,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
          + Sämtliche Änderungen die ihr in der Benutzeroberfläche macht, werden direkt gespeichert.
 
       2. **Samba share-Addon**
-         + Installiert das Samba share-Addon im Addon-Bereich und wechselt danach auf die Konfigurationsseite des Addons. Vergebt dort einen _Username_ und ein Password_ klickt auf _Speichern_. Startet anschließend das Addon.
+         + Installiert das Samba share-Addon im Addon-Bereich und wechselt danach auf die Konfigurationsseite des Addons. Vergebt dort einen _Username_ und ein _Password_ klickt auf _Speichern_. Startet anschließend das Addon.
          + Fügt im Datei-Explorer eures Betriebssystems eine neue Netzwerkadresse hinzu und gebt als Pfad die IP-Adresse eures Home Assistant gefolgt von `\share` ein. Zum Beispiel `\\192.168.1.42\share`.
          + Meldet euch mit den im Addon vergebenen Benutzernamen und Passwort an.
          + Das Verzeichnis ist vermutlich leer. Erstellt eine neuen Ordner namens `mosquitto` und darin eine neue Datei namens 'zendure.conf'.

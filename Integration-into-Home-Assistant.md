@@ -125,7 +125,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
 
    2. **Same start**
       + The beginning is the same for both options.
-      + First, the bridge to the Zendure broker must be established. To do this, you must access the `share` directory of your Home Assistant. This is not possible via the File Editor Addon, for example. You only have access to the `config` directory. You can do this via the Samba addon. At this point, however, we will use the Terminal & SSH Addon. Of course, you have to install it for this. First create a file with the following content. It doesn't matter what the file is called and which editor or text processing programme you use for it.
+      + First, the bridge to the Zendure broker must be established. To do this, you must access the `share` directory of your Home Assistant. This is not possible via the File Editor add-on, for example. This only gives you access to the `config` directory. You can do this via the Studio Code Server addon, the Samba share addon or the Terminal & SSH addon. I will explain the individual methods below. First create a file with the following content. It doesn't matter what the file is called or which editor or word processing program you use.
       + Create a new text file.
       + Insert the following [content](https://github.com/z-master42/solarflow/blob/main/zendure.conf):
         
@@ -138,17 +138,38 @@ Depending on how far you have gone in Home Assistant, there are now several ways
         topic <appKey>/# in
         ```
       + Replace everything between <> **including the <>** with your own data, of course. There must be no <> left.
-      + Install the Terminal & SSH Addon in the Addon area, then start it and open the user interface.
-      + Change to the `share` directory with the command `cd share`.
-      + Check with `ls` if there is already a folder `mosquitto`. If a new input line simply appears after the command, the folder does not yet exist, otherwise an entry `mosquitto` appears.
-      + If the folder does not exist, create it with `mkdir mosquitto`.
-      + Change to the directory with `cd mosquitto`.
-      + Now create a new file and edit it with the editor _nano_. Enter `nano zendure.conf`.
-      + Now copy the content from your previously created text file and paste it into the terminal window. **To do this**, hold down the `Shift` key on your keyboard and click with the `right mouse button` in the terminal window and select `Paste`. Now the contents of your text file should appear in the terminal window.
-      + If you want Home Assistant to create the sensor entities for you automatically, skip the next steps and continue with iii.
-      + Close the _nano_ editor with `Ctrl + X`.
-      + Confirm the question that appears at the bottom of the terminal with `y`.
-      + Confirms the next question with `Enter`.
+      1. **Studio Code Server addon**
+         + Install the Studio Code Server addon in the addon area and then switch to the configuration page of the addon. Click on _Display unused optional configuration options_ and enter `root` under _config_path_. Click on _Save_ and then start the addon and open the user interface.
+         + In the user interface, go to the top left via the ![burger](https://github.com/user-attachments/assets/0f8a73ca-7764-4d2a-83c9-30f113077eed)_-Menu_ -> _File_ -> _Open Folder..._ or alternatively use the key combination `Ctrl + K` and then `Ctrl + O`.
+         + In the selection menu that appears, search for `share` and then click on _OK_.
+         + The directory will probably be empty. Create a new folder using the corresponding icon 
+![folder](https://github.com/user-attachments/assets/956820bb-95d7-47d6-b9ee-436e5fcdd1f9) and name it `mosquitto` and create a new file ![file](https://github.com/user-attachments/assets/4266e4f4-b103-4b6f-b8e1-e94bec367179) with the name `zendure.conf` in this new folder.
+         + Now copy the contents of your previously created text file into the new file.
+         + If you want Home Assistant to create the sensor entities automatically, copy the other lines from iii.
+         + All changes you make in the user interface are saved directly.
+
+      2. **Samba share-Addon**
+         + Install the Samba share addon in the addon area and then switch to the configuration page of the addon. Enter a _username_ and a _password_ and click on _Save_. Then start the addon.
+         + Add a new network address in the file explorer of your operating system and enter the IP address of your Home Assistant followed by `\share` as the path. For example `\\192.168.1.42\share`.
+         + Log in with the username and password assigned in the addon.
+         + The directory is probably empty. Create a new folder called `mosquitto` and in it a new file called 'zendure.conf'.
+         + Now copy the content from your previously created text file into the new file.
+         + If you want Home Assistant to create the sensor entities automatically, copy the other lines from iii.
+         + Save the file.
+
+      3. **Terminal & SSH-Addon**
+         + Install the Terminal & SSH Addon in the Addon area, then start it and open the user interface.
+         + Change to the `share` directory with the command `cd share`.
+         + Check with `ls` if there is already a folder `mosquitto`. If a new input line simply appears after the command, the folder does not yet exist, otherwise an entry `mosquitto` appears.
+         + If the folder does not exist, create it with `mkdir mosquitto`.
+         + Change to the directory with `cd mosquitto`.
+         + Now create a new file and edit it with the editor _nano_. Enter `nano zendure.conf`.
+         + Now copy the content from your previously created text file and paste it into the terminal window. **To do this**, hold down the `Shift` key on your keyboard and click with the `right mouse button` in the terminal window and select `Paste`. Now the contents of your text file should appear in the terminal window.
+         + If you want Home Assistant to create the sensor entities for you automatically, skip the next steps and continue with iii.
+         + Close the _nano_ editor with `Ctrl + X`.
+         + Confirm the question that appears at the bottom of the terminal with `y`.
+         + Confirms the next question with `Enter`. <br><br>
+
       + In the configuration of the Mosquitto add-on, check whether `active` is set to `true` under _Customize_.
       + Finally, restart the Mosquitto-Addon.
       + An entry similar to `Connecting bridge external-bridge (mqtt.zen-iot.com:1883)` should then appear in the log. You may have to refresh the log several times (patience). If something comes up with a timeout or something like that, simply restart the addon.

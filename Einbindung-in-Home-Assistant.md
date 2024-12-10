@@ -125,7 +125,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
 
    2. **Gleicher Start**
       + Der Anfang ist bei beiden Möglichkeiten gleich.
-      + Zunächst muss die Brücke zum Zendure-Broker aufgebaut werden. Hiefür müsst ihr auf das `share`-Verzeichnis eures Home Assistant zugreifen. Über das File Editor-Addon ist dies z. B. nicht möglich. Über dieses habt ihr nämlich nur Zugriff auf das `config`-Verzeichnis. Ihr könnt dies über das Samba-Addon machen. Wir gehen an dieser Stelle aber den Weg über das Terminal & SSH-Addon. Welches ihr hierfür natürlich installieren müsst. Erstellt zunächst eine Datei mit folgendem Inhalt. Wie die Datei heißt ist völlig egal und welchen Editor oder welches Textverarbeitungsprogramm ihr dafür nutzt ebenfalls.
+      + Zunächst muss die Brücke zum Zendure-Broker aufgebaut werden. Hiefür müsst ihr auf das `share`-Verzeichnis eures Home Assistant zugreifen. Über das File Editor-Addon ist dies z. B. nicht möglich. Über dieses habt ihr nämlich nur Zugriff auf das `config`-Verzeichnis. Ihr könnt dies über das Studio Code Server-Addon, das Samba share-Addon oder das Terminal & SSH-Addon machen. Die einzelnen Wege erkläre ich nachfolgend. Erstellt zunächst eine Datei mit folgendem Inhalt. Wie die Datei heißt ist völlig egal und welchen Editor oder welches Textverarbeitungsprogramm ihr dafür nutzt ebenfalls.
       + Erstellt eine neue Textdatei.
       + Fügt folgenden [Inhalt](https://github.com/z-master42/solarflow/blob/main/zendure.conf) ein:
         
@@ -138,17 +138,38 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
         topic <appKey>/# in
         ```
       + Alles zwischen <> ersetzt ihr **inklusive, der <>** natürlich wieder durch eure eigenen Daten. Es dürfen keine <> mehr vorhanden sein.
-      + Installiert das Terminal & SSH-Addon im Addon-Bereich, startet es danach und öffnet die Benutzeroberfläche.
-      + Wechselt mit dem Befehl `cd share` ins `share`-Verzeichnis.
-      + Überprüft mit `ls` ob es schon einen Ordner `mosquitto` gibt. Erscheint nach dem Befehl einfach eine neue Eingabezeile, existiert der Ordner noch nicht, ansonsten erscheint ein Eintrag `mosquitto`.
-      + Ist der Ordner nicht vorhanden, erstellt ihn mit `mkdir mosquitto`.
-      + Wechselt mit `cd mosquitto` in das Verzeichnis.
-      + Nun erstellen wir eine neue Datei und bearbeiten diese mit dem Editor _nano_. Gebt dazu `nano zendure.conf` ein.
-      + Kopiert nun den Inhalt aus eurer zuvor angelegten Textdatei und fügt ihn in das Terminalfenster ein. **Achtung:** Hierfür müsst ihr die `Umschalttaste` eurer Tastatur gedrückt halten und mit der `rechten Maustaste` ins Terminalfenster klicken und dort _Einfügen_ auswählen. Nun sollte der Inhalt eurer Textdatei im Terminalfenster stehen.
-      + Wollt ihr, dass Home Assistant euch die Sensorentitäten automatisch anlegt überspringt die weiteren Schritte zunächst und macht bei iii. weiter.
-      + Schließt mit `Strg + X` den _nano_-Editor.
-      + Bestätigt die am unteren Terminalrand erscheinende Frage mit `y`.
-      + Bestätigt die nächste Frage mit der `Eingabetaste`.
+      1. **Studio Code Server-Addon**
+         + Installiert das Studio Code Server-Addon im Addon-Bereich und wechselt danach auf die Konfigurationsseite des Addons. Klickt dort auf _Nicht verwendete optionale Konfigurationsoptionen einblenden_ und tragt unter _config_path_ `root` ein. Klickt auf _Speichern_ und startet anschließend das Addon und öffnet die Benutzeroberfläche.
+         + In der Benutzeroberfläche geht ihr links oben über das ![burger](https://github.com/user-attachments/assets/0f8a73ca-7764-4d2a-83c9-30f113077eed)_-Menu_ -> _File_ -> _Open Folder..._ oder nutzt alternativ die Tastenkombination `Strg + K` und dann `Strg + O`.
+         + In dem erscheinenden Auswahlmenü sucht ihr `share` und klickt anschließend auf _OK_.
+         + Das Verzeichnis wird vermutlich leer sein. Erstellt über das entsprechende Icon einen neuen Ordner 
+![folder](https://github.com/user-attachments/assets/956820bb-95d7-47d6-b9ee-436e5fcdd1f9) und nennt in `mosquitto` und erstellt in diesem neuen Ordner eine neue Datei ![file](https://github.com/user-attachments/assets/4266e4f4-b103-4b6f-b8e1-e94bec367179) mit dem Namen `zendure.conf`.
+         + Kopiert nun den Inhalt aus eurer zuvor angelegten Textdatei in die neue Datei.
+         + Wollt ihr, dass Home Assistant euch die Sensorentitäten automatisch anlegt übernehmt noch die weiteren Zeilen aus iii. .
+         + Sämtliche Änderungen die ihr in der Benutzeroberfläche macht, werden direkt gespeichert.
+
+      2. **Samba share-Addon**
+         + Installiert das Samba share-Addon im Addon-Bereich und wechselt danach auf die Konfigurationsseite des Addons. Vergebt dort einen _Username_ und ein Password_ klickt auf _Speichern_. Startet anschließend das Addon.
+         + Fügt im Datei-Explorer eures Betriebssystems eine neue Netzwerkadresse hinzu und gebt als Pfad die IP-Adresse eures Home Assistant gefolgt von `\share` ein. Zum Beispiel `\\192.168.1.42\share`.
+         + Meldet euch mit den im Addon vergebenen Benutzernamen und Passwort an.
+         + Das Verzeichnis ist vermutlich leer. Erstellt eine neuen Ordner namens `mosquitto` und darin eine neue Datei namens 'zendure.conf'.
+         + Kopiert nun den Inhalt aus eurer zuvor angelegten Textdatei in die neue Datei.
+         + Wollt ihr, dass Home Assistant euch die Sensorentitäten automatisch anlegt übernehmt noch die weiteren Zeilen aus iii. .
+         + Speichert die Datei.
+
+      3. **Terminal & SSH-Addon**
+         + Installiert das Terminal & SSH-Addon im Addon-Bereich, startet es danach und öffnet die Benutzeroberfläche.
+         + Wechselt mit dem Befehl `cd share` ins `share`-Verzeichnis.
+         + Überprüft mit `ls` ob es schon einen Ordner `mosquitto` gibt. Erscheint nach dem Befehl einfach eine neue Eingabezeile, existiert der Ordner noch nicht, ansonsten erscheint ein Eintrag `mosquitto`.
+         + Ist der Ordner nicht vorhanden, erstellt ihn mit `mkdir mosquitto`.
+         + Wechselt mit `cd mosquitto` in das Verzeichnis.
+         + Nun erstellen wir eine neue Datei und bearbeiten diese mit dem Editor _nano_. Gebt dazu `nano zendure.conf` ein.
+         + Kopiert nun den Inhalt aus eurer zuvor angelegten Textdatei und fügt ihn in das Terminalfenster ein. **Achtung:** Hierfür müsst ihr die `Umschalttaste` eurer Tastatur gedrückt halten und mit der `rechten Maustaste` ins Terminalfenster klicken und dort _Einfügen_ auswählen. Nun sollte der Inhalt eurer Textdatei im Terminalfenster stehen.
+         + Wollt ihr, dass Home Assistant euch die Sensorentitäten automatisch anlegt überspringt die weiteren Schritte zunächst und macht bei iii. weiter.
+         + Schließt mit `Strg + X` den _nano_-Editor.
+         + Bestätigt die am unteren Terminalrand erscheinende Frage mit `y`.
+         + Bestätigt die nächste Frage mit der `Eingabetaste`. <br><br>
+
       + In der Konfiguration des Mosquitto-Addons überprüft ihr jetzt noch ob unter _Customize_ `active` auf `true` gesetzt ist.
       + Abschließend ist das Mosquitto-Addon neu zu starten.
       + Im Log sollte dann ein Eintrag ähnlich `Connecting bridge external-bridge (mqtt.zen-iot.com:1883)` auftauchen. Ggf. müsst ihr das Log mehrmals aktualisieren (Geduld). Sollte hingehen irgendwas mit Timeout oder so kommen, einfach das Addon noch mal neu starten.
@@ -166,7 +187,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
       Macht nun oben da weiter, wo ihr eben hierhin abgesprungen seit.
    5. **Manuelle Einfügung**
 
-      Das manuelle, also händische, Anlegen von Emtitäten erfolgt in Home Assistant über die `configuration.yaml`. Diese liegt im `config`-Verzeichnis. Auf dieses könnt ihr ebenso via Samba zugreifen. Genau so gut ist aber der Weg über das File Editor Addon. In diesem wird der eingefügte Code zur besseren Lesbarkeit farblich markiert und sollten Formatierungs- oder Syntaxfehler vorliegen wird dies direkt angezeigt. An für sich könnt ihr alles in die `configuration.yaml` schreiben. Mit der Zeit wird diese dann aber etwas unübersichtlich, da alles untereinander in einer Textdatei steht. Schöner ist es hier, entsprechende Konfigurationen in neue Dateien auszulagern.
+      Das manuelle, also händische, Anlegen von Entitäten erfolgt in Home Assistant über die `configuration.yaml`. Diese liegt im `config`-Verzeichnis. Auf dieses könnt ihr ebenso via Samba zugreifen. Genau so gut ist aber der Weg über das File Editor Addon. In diesem wird der eingefügte Code zur besseren Lesbarkeit farblich markiert und sollten Formatierungs- oder Syntaxfehler vorliegen wird dies direkt angezeigt. An für sich könnt ihr alles in die `configuration.yaml` schreiben. Mit der Zeit wird diese dann aber etwas unübersichtlich, da alles untereinander in einer Textdatei steht. Schöner ist es hier, entsprechende Konfigurationen in neue Dateien auszulagern.
       + Öffnet eure `configuration.yaml`.
       + Ergänzt unter dem nachstehenden Block, welcher sich ziemlich am Anfang der Datei befindet eine neue Zeile mit: `mqtt: !include mqtt.yaml`.
         

@@ -84,41 +84,43 @@ Depending on how far you have gone in Home Assistant, there are now several ways
           
         The following sensors and switches are currently available:
 
-          | Field | Description | device_class | Automatic discovery (2. iii.)
+          | Field| Description | Device class| Automatic detection [Hub 1200] (2. iii.) |
           | -------- | -------- | -------- | -------- |
-          | electricLevel | Device battery percentage | sensor | yes |
-          | remainOutTime | Remaining discharge time | sensor | yes |
-          | remainInputTime | Remaining charging time | sensor | yes |
-          | socSet | Charge capacity limitation | sensor | yes |
-          | inputLimit | input limit | sensor | no |
-          | outputLimit | output limit | sensor | yes |
-          | solarInputPower | solar input power | sensor | yes |
-          | packInputPower | pack input power | sensor | yes |
-          | outputPackPower | output pack power | sensor | yes |
-          | outputHomePower | output home power | sensor | yes |
-          | packNum | pack num | sensor | yes |
-          | packState | pack state (0: standby 1: input 2: output) | sensor | yes |
-          | buzzerSwitch | buzzer switch | switch | yes |
-          | masterSwitch | master switch | switch | yes |
-          | wifiState | wifi state | sensor | no |
-          | hubState | Hub output status (0: stop output standby 1: stop output and shut down) | sensor | no |
-          | inverseMaxPower | inverter max power | sensor | no |
-          | packData | pack Data (maxVol, minVol, maxTemp, socLevel, sn) | sensor | yes |
-          | solarPower1 | Solar1 Input Power | sensor | yes |
-          | solarPower2 | Solar2 Input Power | sensor | yes |
-          | passMode | Bypass Mode (0: auto 1: always off 2: always on) | sensor | yes |
-          | autoRecover | Automatic recovery of bypass mode settings (0: off 1: on) | switch | yes |
-          | sn | Hub serial number | sensor | no |
+          | electricLevel | Charge level across all batteries in % | Sensor | Yes |
+          | remainOutTime | Remaining time until batteries are discharged in min. I do not know whether the discharge limit is taken into account | Sensor | Yes |
+          | remainInputTime | Remaining time until batteries are charged in min. I do not know whether the charging limit is taken into account | Sensor | Yes |
+          | socSet | (Upper) charge limit in % * 10 | Sensor | Yes|
+          | inputLimit | Function not known. Permanently set to 0 W | Sensor | No |
+          | outputLimit | Maximum power output to the “house” (upper limit) in W | Sensor | Yes |
+          | solarInputPower | Current solar power across all inputs in W | Sensor | Yes |
+          | packInputPower | Current discharge power of the batteries in W | Sensor | Yes |
+          | outputPackPower | Current charging power of the batteries in W | Sensor | Yes |
+          | outputHomePower | Current power output to the “house” in W | Sensor | Yes |
+          | packNum | Number of connected batteries | Sensor | Yes |
+          | packState | Status of all batteries (0: Standby, 1: At least one battery is charged, 2: At least one battery is discharged) | Sensor | Yes |
+          | buzzerSwitch | Confirmation tone On or Off | Switch | Yes |
+          | masterSwitch | Function not known. Always set to On | Switch| Yes |
+          | wifiState | WLAN connection status (1: Connected, 0: Disconnected) | Sensor | No |
+          | hubState | Behavior of the hub/hyper when the discharge limit is reached (0: stop output and standby 1: stop output and switch off) | Sensor | No |
+          | inverseMaxPower | Maximum permissible output power to the “house” / legal upper limit in W | Sensor | No |
+          | packData | Collective topic about the battery values, filterable via the respective battery serial number (maxVol: voltage of the cell with the highest voltage in V * 100, minVol: voltage of the cell with the lowest voltage in V * 100, maxTemp: temperature of the cell with the highest temperature in K * 10, socLevel: charge level in %, sn: serial number) | Sensor | Yes |
+          | solarPower1 | Current solar power input PV 1 in W | Sensor | Yes |
+          | solarPower2 | Current solar power input PV 2 in W | Sensor | Yes |
+          | passMode | Bypass mode (0: Automatic, 1: Always off, 2: Always on) | Sensor | Yes |
+          | autoRecover | Automatic reset of bypass mode (0: Off 1: On) | Switch | Yes |
+          | sn | Serial number of the Hub/Hyper | Sensor | No |
+          | heatState | Battery heater AB2000 and S series (0: Off, 1: On) | Sensor | No |
+          | acMode | Function not known. Permanently set to 2 | Sensor | No |
         
           Special Hyper 2000 and Ace 1500 sensors and switches:
 
-          | Field | Description | device_class | Automatic discovery (2. iii.) |
+          | Field| Description | Device class | Automatic detection (2. iii.) |
           | -------- | -------- | -------- | -------- |
-          | gridInputPower | grid input power | sensor | yes |
-          | acOutputPower | ac output power (Hyper 2000) | sensor | yes |
-          | dcOutputPower | dc output power (Ace 1500) | sensor | yes |
-          | acSwitch | ac switch | switch | yes |
-          | dcSwitch | dc switch (Ace 1500) | switch | yes |
+          | gridInputPower | Power consumption from the grid in W | Sensor | Yes |
+          | acOutputPower | (Hyper 2000) Function not known. Presumably power output in conjunction with the off-grid socket strip accessory in W | Sensor | Yes |
+          | dcOutputPower | (Ace 1500) Presumed power output USB and XT-60 in W | Sensor | Yes |
+          | acSwitch | Presumably power output via existing sockets (Ace 1500) or the off-grid socket strip | Switch | Yes |
+          | dcSwitch | (Ace 1500) Presumably power output USB and XT-60 | Switch | Yes |
 
         ***Note**: The sensors that are specified as switches are only used to display information. The function cannot be switched on or off via the switch. In addition, all sensors are named from the hub's perspective. This can lead to confusion, because `outputPackPower` is the power that goes into the batteries and `packInputPower` is the power that is taken from the batteries.
 

@@ -100,7 +100,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           | packState | Status über alle Batterien (0: Standby, 1: Mind. eine Batterie wird geladen, 2: Mind. eine Batterie wird entladen) | Sensor | Ja |
           | buzzerSwitch | Bestätigungston Ein oder Aus | Schalter | Ja |
           | masterSwitch | Funktion nicht bekannt. Steht bei mir immer auf Ein | Schalter| Ja |
-          | wifiState | WLAN-Verbindungsstatus (1: Verbunden, 0: Getrennt | Sensor | Nein |
+          | wifiState | WLAN-Verbindungsstatus (1: Verbunden, 0: Getrennt) | Sensor | Nein |
           | hubState | Verhalten des Hub/Hyper bei Erreichen der Entladegrenze (0: Ausgabe beenden und Standby 1: Ausgabe beenden und Ausschalten) | Sensor | Nein |
           | inverseMaxPower | Maximal zulässige Abgabeleistung ans "Haus" / Gesetzliche Obergrenze in W | Sensor | Nein |
           | packData | Sammel-Topic über die Batteriewerte, filterbar über die jeweilige Batterieseriennummer (maxVol: Spannung der Zelle mit der höchsten Spannung in V * 100, minVol: Spannung der Zelle mit der niedrigsten Spannung in V * 100, maxTemp: Temperatur der Zelle mit der höchsten Temperatur in K * 10, socLevel: Ladestand in %, sn: Seriennummer) | Sensor | Ja |

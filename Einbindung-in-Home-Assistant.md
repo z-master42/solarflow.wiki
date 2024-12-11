@@ -84,43 +84,45 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           
         Aktuell verfügbar sind folgende Sensoren und Schalter:
 
-          | Field | Description | device_class | Automatic discovery (2. iii.) |
+          | Feld| Beschreibung | Geräteklasse| Automatische Erkennung [Hub 1200] (2. iii.) |
           | -------- | -------- | -------- | -------- |
-          | electricLevel | Device battery percentage | sensor | yes |
-          | remainOutTime | Remaining discharge time | sensor | yes |
-          | remainInputTime | Remaining charging time | sensor | yes |
-          | socSet | Charge Capacity Limitation | sensor | yes |
-          | inputLimit | input limit | sensor | no |
-          | outputLimit | output limit | sensor | yes |
-          | solarInputPower | solar input power | sensor | yes |
-          | packInputPower | pack input power | sensor | yes |
-          | outputPackPower | output pack power | sensor | yes |
-          | outputHomePower | output home power | sensor | yes |
-          | packNum | pack num | sensor | yes |
-          | packState | pack state(0: standby 1: input 2: output) | sensor | yes |
-          | buzzerSwitch | buzzer switch | switch | yes |
-          | masterSwitch | master switch | switch | yes |
-          | wifiState | wifi state | sensor | no |
-          | hubState | Hub output status (0: stop output standby 1: stop output and shut down) | sensor | no |
-          | inverseMaxPower | inverter max power | sensor | no |
-          | packData | pack Data (maxVol, minVol, maxTemp, socLevel, sn) | sensor | yes |
-          | solarPower1 | Solar1 Input Power | sensor | yes |
-          | solarPower2 | Solar2 Input Power | sensor | yes |
-          | passMode | Bypass Mode (0: auto 1: always off 2: always on) | sensor | yes |
-          | autoRecover | Automatic recovery of bypass mode settings (0: off 1: on) | switch | yes |
-          | sn | Hub serial number | sensor | no |
+          | electricLevel | Ladestand über alle Batterien in % | Sensor | Ja |
+          | remainOutTime | Verbleibende Zeit bis Batterien entladen in min. Ob die Entladegrenze berücksichtigt wird, ist mir nicht bekannt | Sensor | Ja |
+          | remainInputTime | Verbleibende Zeit bis Batterien geladen in  min. Ob die Ladegrenze berücksichtigt wird, ist mir nicht bekannt | Sensor | Ja |
+          | socSet | (Obere) Ladegrenze in % * 10 | Sensor | Ja|
+          | inputLimit | Funktion nicht bekannt. Steht bei mir dauerhaft auf 0 W | Sensor | Nein |
+          | outputLimit | Maximale Leistungsabgabe ans "Haus" (Obergrenze) in W | Sensor | Ja |
+          | solarInputPower | Aktuelle Solarleistung über alle Eingänge in W | Sensor | Ja |
+          | packInputPower |  Aktuelle Entladeleistung der Batterien in W | Sensor | Ja |
+          | outputPackPower | Aktuelle Ladeleistung der Batterien in W | Sensor | Ja |
+          | outputHomePower | Aktuelle Leistungsabgabe ans "Haus" in W | Sensor | Ja |
+          | packNum | Anzahl angeschlossener Batterien | Sensor | Ja |
+          | packState | Status über alle Batterien (0: Standby, 1: Mind. eine Batterie wird geladen, 2: Mind. eine Batterie wird entladen) | Sensor | Ja |
+          | buzzerSwitch | Bestätigungston Ein oder Aus | Schalter | Ja |
+          | masterSwitch | Funktion nicht bekannt. Steht bei mir immer auf Ein | Schalter| Ja |
+          | wifiState | WLAN-Verbindungsstatus (1: Verbunden, 0: Getrennt | Sensor | Nein |
+          | hubState | Verhalten des Hub/Hyper bei Erreichen der Entladegrenze (0: Ausgabe beenden und Standby 1: Ausgabe beenden und Ausschalten) | Sensor | Nein |
+          | inverseMaxPower | Maximal zulässige Abgabeleistung ans "Haus" / Gesetzliche Obergrenze in W | Sensor | Nein |
+          | packData | Sammel-Topic über die Batteriewerte, filterbar über die jeweilige Batterieseriennummer (maxVol: Spannung der Zelle mit der höchsten Spannung in V * 100, minVol: Spannung der Zelle mit der niedrigsten Spannung in V * 100, maxTemp: Temperatur der Zelle mit der höchsten Temperatur in K * 10, socLevel: Ladestand in %, sn: Seriennummer) | Sensor | Ja |
+          | solarPower1 | Aktuelle Solarleistung Eingang PV 1 in W | Sensor | Ja |
+          | solarPower2 | Aktuelle Solarleistung Eingang PV 2 in W | Sensor | Ja |
+          | passMode | Bypass-Modus (0: Automatisch, 1: Immer aus, 2: Immer ein) | Sensor | Ja |
+          | autoRecover | Automatisches Rücksetzen des Bypass-Modus (0: Aus 1: Ein) | Schalter | Ja |
+          | sn | Seriennummer des Hub/Hyper | Sensor | Nein |
+          | heatState | Batterieheizung AB2000 und S-Serie (0: Aus, 1: Ein) | Sensor | Nein |
+          | acMode | Funktion nicht bekannt. Steht bei mir dauerhaft auf 2 | Sensor | Nein |
         
           Spezielle Hyper 2000 und Ace 1500 Sensoren und Schalter:
 
-          | Field | Description | device_class | Automatic discovery (2. iii.) |
+          | Feld| Beschreibung | Geräteklasse | Automatische Erkennung (2. iii.) |
           | -------- | -------- | -------- | -------- |
-          | gridInputPower | grid input power | sensor | yes |
-          | acOutputPower | ac output power (Hyper 2000) | sensor | yes |
-          | dcOutputPower | dc output power (Ace 1500) | sensor | yes |
-          | acSwitch | ac switch | switch | yes |
-          | dcSwitch | dc switch (Ace 1500) | switch | yes |
+          | gridInputPower | Leistungsbezug aus dem Netz in W | Sensor | Ja |
+          | acOutputPower | (Hyper 2000) Funktion nicht bekannt. Vermutlich Leistungsabgabe in Verbindung mit dem Zubehör Off-Grid-Steckdosenleiste in W | Sensor | Ja |
+          | dcOutputPower | (Ace 1500)  Vermutlich Leistungsabgabe USB und XT-60 in W | Sensor | Ja |
+          | acSwitch | Vermutlich Leistungsabgabe über vorhandene Steckdosen (Ace 1500) bzw. die Off-Grid-Steckdosenleiste | Schalter | Ja |
+          | dcSwitch | (Ace 1500) Vermutlich Leistungsabgabe USB und XT-60 | Schalter | Ja |
 
-        **Hinweis**: Die Sensoren, welche als Schalter angeben sind, nutzen dies nur zur Informationsdarstellung. Über den Schalter lässt sich die Funktion nicht ein- oder ausschalten. Zudem sind alle Sensoren aus Sicht des Hubs benannt. Dies kann schon mal zu Verwirrungen führen, denn `outputPackPower` ist die Leistung, die in die Batterien geht und `packInputPower` die Leistung, die aus den Batterien entommen wird.
+        **Hinweis**: Die Sensoren, welche als Schalter angeben sind, nutzen dies nur zur Informationsdarstellung. Über den Schalter lässt sich die Funktion nicht ein- oder ausschalten. Zudem sind alle Sensoren aus Sicht des Hubs benannt. Dies kann schon mal zu Verwirrungen führen, denn `outputPackPower` ist die Leistung, die in die Batterien geht und `packInputPower` die Leistung, die aus den Batterien entnommen wird.
 
 
    2. **Gleicher Start**

@@ -141,7 +141,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
         ```
       + Replace everything between <> **including the <>** with your own data, of course. There must be no <> left.
       1. **Studio Code Server addon**
-         + Install the Studio Code Server addon in the addon area and then switch to the configuration page of the addon. Click on _Display unused optional configuration options_ and enter `root` under _config_path_. Click on _Save_ and then start the addon and open the user interface.
+         + Install the Studio Code Server addon in the addon area and then switch to the configuration page of the addon. Click on _Display unused optional configuration options_ and enter `/root` under _config_path_. Click on _Save_ and then start the addon and open the user interface.
          + In the user interface, go to the top left via the ![burger](https://github.com/user-attachments/assets/0f8a73ca-7764-4d2a-83c9-30f113077eed)_-Menu_ -> _File_ -> _Open Folder..._ or alternatively use the key combination `Ctrl + K` and then `Ctrl + O`.
          + In the selection menu that appears, search for `share` and then click on _OK_.
          + The directory will probably be empty. Create a new folder using the corresponding icon 

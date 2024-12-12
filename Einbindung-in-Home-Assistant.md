@@ -141,7 +141,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
         ```
       + Alles zwischen <> ersetzt ihr **inklusive, der <>** natürlich wieder durch eure eigenen Daten. Es dürfen keine <> mehr vorhanden sein.
       1. **Studio Code Server-Addon**
-         + Installiert das Studio Code Server-Addon im Addon-Bereich und wechselt danach auf die Konfigurationsseite des Addons. Klickt dort auf _Nicht verwendete optionale Konfigurationsoptionen einblenden_ und tragt unter _config_path_ `root` ein. Klickt auf _Speichern_ und startet anschließend das Addon und öffnet die Benutzeroberfläche.
+         + Installiert das Studio Code Server-Addon im Addon-Bereich und wechselt danach auf die Konfigurationsseite des Addons. Klickt dort auf _Nicht verwendete optionale Konfigurationsoptionen einblenden_ und tragt unter _config_path_ `/root` ein. Klickt auf _Speichern_ und startet anschließend das Addon und öffnet die Benutzeroberfläche.
          + In der Benutzeroberfläche geht ihr links oben über das ![burger](https://github.com/user-attachments/assets/0f8a73ca-7764-4d2a-83c9-30f113077eed)_-Menu_ -> _File_ -> _Open Folder..._ oder nutzt alternativ die Tastenkombination `Strg + K` und dann `Strg + O`.
          + In dem erscheinenden Auswahlmenü sucht ihr `share` und klickt anschließend auf _OK_.
          + Das Verzeichnis wird vermutlich leer sein. Erstellt über das entsprechende Icon einen neuen Ordner 

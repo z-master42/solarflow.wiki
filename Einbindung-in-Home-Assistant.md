@@ -82,7 +82,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
         + `sensor` enthält als Einträge die Bauanleitungen für die bisher verfügbaren Sensoren.
         + `deviceID` enthält als Eintrag die Status der Sensoren, jedoch immer nur diejenigen, deren Wert sich geändert hat.
           
-        Aktuell verfügbar sind folgende Sensoren und Schalter:
+        Aktuell verfügbar sind folgende Sensoren und Schalter (die Liste erhebt keinen Anspruch auf Vollständigkeit):
 
           | Feld| Beschreibung | Geräteklasse| Automatische Erkennung [Hub 1200] (2. iii.) |
           | -------- | -------- | -------- | -------- |
@@ -103,7 +103,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           | wifiState | WLAN-Verbindungsstatus (1: Verbunden, 0: Getrennt) | Sensor | Nein |
           | hubState | Verhalten des Hub/Hyper bei Erreichen der Entladegrenze (0: Ausgabe beenden und Standby 1: Ausgabe beenden und Ausschalten) | Sensor | Nein |
           | inverseMaxPower | Maximal zulässige Abgabeleistung ans "Haus" / Gesetzliche Obergrenze in W | Sensor | Nein |
-          | packData | Sammel-Topic über die Batteriewerte, filterbar über die jeweilige Batterieseriennummer (maxVol: Spannung der Zelle mit der höchsten Spannung in V * 100, minVol: Spannung der Zelle mit der niedrigsten Spannung in V * 100, maxTemp: Temperatur der Zelle mit der höchsten Temperatur in K * 10, socLevel: Ladestand in %, sn: Seriennummer) | Sensor | Ja |
+          | packData | Sammel-Topic über die Batteriewerte, filterbar über die jeweilige Batterieseriennummer (maxVol: Spannung der Zelle mit der höchsten Spannung in V * 100, minVol: Spannung der Zelle mit der niedrigsten Spannung in V * 100, maxTemp: Temperatur der Zelle mit der höchsten Temperatur in K, socLevel: Ladestand in %, sn: Seriennummer) | Sensor | Ja |
           | solarPower1 | Aktuelle Solarleistung Eingang PV 1 in W | Sensor | Ja |
           | solarPower2 | Aktuelle Solarleistung Eingang PV 2 in W | Sensor | Ja |
           | passMode | Bypass-Modus (0: Automatisch, 1: Immer aus, 2: Immer ein) | Sensor | Ja |
@@ -117,6 +117,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           | Feld| Beschreibung | Geräteklasse | Automatische Erkennung (2. iii.) |
           | -------- | -------- | -------- | -------- |
           | gridInputPower | Leistungsbezug aus dem Netz in W | Sensor | Ja |
+          | hyperTmp | Temperatur des Hyper in K * 10 | Sensor | Nein |
           | acOutputPower | (Hyper 2000) Funktion nicht bekannt. Vermutlich Leistungsabgabe in Verbindung mit dem Zubehör Off-Grid-Steckdosenleiste in W | Sensor | Ja |
           | dcOutputPower | (Ace 1500)  Vermutlich Leistungsabgabe USB und XT-60 in W | Sensor | Ja |
           | acSwitch | Vermutlich Leistungsabgabe über vorhandene Steckdosen (Ace 1500) bzw. die Off-Grid-Steckdosenleiste | Schalter | Ja |
@@ -449,6 +450,26 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
 
+            - name: "Heat State"
+              unique_id: "<deviceID>heatState"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.heatState | int }}"
+              device: 
+                name: "SolarFlow"
+                identifiers: "<EurePVHubSeriennummer>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+
+            - name: "AC Mode"
+              unique_id: "<deviceID>acMode"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.acMode | int }}"
+              device: 
+                name: "SolarFlow"
+                identifiers: "<EurePVHubSeriennummer>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+
             - name: "Batterie <Nr> maxTemp"
               unique_id: "<deviceID>Batterie<Nr>maxTemp"
               state_topic: "<appKey>/<deviceID>/state"
@@ -594,7 +615,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
                 identifiers: "<YourPVHubSerialNumber>"
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
-            
+        
             # Nur Hyper 2000
             - name: "AC Output Power"
               unique_id: "<deviceID>acOutputPower"
@@ -613,6 +634,17 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
                 identifiers: "<EurePVHubSeriennummer>"
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
+
+             - name: "Hyper Tmp"
+               unique_id: "<deviceID>hyperTmp"
+               state_topic: "<appKey>/<deviceID>/state"
+               unit_of_measurement: "°C"
+               value_template: "{{ value_json.hyperTmp | float / 10 - 273.15 }}"
+               device: 
+                 name: "SolarFlow"
+                 identifiers: "<EurePVHubSeriennummer>"
+                 manufacturer: "Zendure"
+                 model: "SmartPV Hub 1200 Controller"
 
             # Nur Ace 1500
             - name: "DC Output Power"
@@ -845,7 +877,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
                         qos: "0"
                         topic: <appKey>/<deviceID>/state
                         payload: "{\"solarPower2\":0}"
-          mode: single
+          mode: parallel
           ```
         + _Solar Input Power_, _Pack Input Power_, _Output Pack Power_ und _Output Home Power_ habe ich um `state_class: measurement` ergänzt, damit Home Assistant mit diesen auch rechnen kann. Ob das wirklich nötig ist weiß ich gerade gar nicht. Um die Werte aber im Energie Dashboard nutzen zu können müssen sie noch zu einem Verbrauchswert (Leistung mal Zeit) integriert werden. Dafür gibt es in der Helfersektion von Home Assistant den _Riemann Summenintegralsensor_. Die Methode habe ich auf `Links` gestellt und das metrische Präfix auf `kilo` gestellt. Wenn dann ein paar Werte durchgelaufen sind könnt ihr diese dann im Energie Dashboard verwenden.
 

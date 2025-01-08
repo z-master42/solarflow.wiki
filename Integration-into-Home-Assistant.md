@@ -82,7 +82,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
         + `sensor` contains as entries the building instructions for the sensors available so far.
         + `deviceID` contains the status of the sensors as entries, but only those whose value has changed.
           
-        The following sensors and switches are currently available:
+        The following sensors and switches are currently available (the list does not claim to be complete):
 
           | Field| Description | Device class| Automatic detection [Hub 1200] (2. iii.) |
           | -------- | -------- | -------- | -------- |
@@ -103,7 +103,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
           | wifiState | WLAN connection status (1: Connected, 0: Disconnected) | Sensor | No |
           | hubState | Behavior of the hub/hyper when the discharge limit is reached (0: stop output and standby 1: stop output and switch off) | Sensor | No |
           | inverseMaxPower | Maximum permissible output power to the “house” / legal upper limit in W | Sensor | No |
-          | packData | Collective topic about the battery values, filterable via the respective battery serial number (maxVol: voltage of the cell with the highest voltage in V * 100, minVol: voltage of the cell with the lowest voltage in V * 100, maxTemp: temperature of the cell with the highest temperature in K * 10, socLevel: charge level in %, sn: serial number) | Sensor | Yes |
+          | packData | Collective topic about the battery values, filterable via the respective battery serial number (maxVol: voltage of the cell with the highest voltage in V * 100, minVol: voltage of the cell with the lowest voltage in V * 100, maxTemp: temperature of the cell with the highest temperature in K, socLevel: charge level in %, sn: serial number) | Sensor | Yes |
           | solarPower1 | Current solar power input PV 1 in W | Sensor | Yes |
           | solarPower2 | Current solar power input PV 2 in W | Sensor | Yes |
           | passMode | Bypass mode (0: Automatic, 1: Always off, 2: Always on) | Sensor | Yes |
@@ -117,6 +117,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
           | Field| Description | Device class | Automatic detection (2. iii.) |
           | -------- | -------- | -------- | -------- |
           | gridInputPower | Power consumption from the grid in W | Sensor | Yes |
+          | hyperTmp | Temperature of Hyper 2000 | Sensor | No |
           | acOutputPower | (Hyper 2000) Function not known. Presumably power output in conjunction with the off-grid socket strip accessory in W | Sensor | Yes |
           | dcOutputPower | (Ace 1500) Presumed power output USB and XT-60 in W | Sensor | Yes |
           | acSwitch | Presumably power output via existing sockets (Ace 1500) or the off-grid socket strip | Switch | Yes |
@@ -449,6 +450,26 @@ Depending on how far you have gone in Home Assistant, there are now several ways
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
 
+            - name: "Heat State"
+              unique_id: "<deviceID>heatState"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.heatState | int }}"
+              device: 
+                name: "SolarFlow"
+                identifiers: "<EurePVHubSeriennummer>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+
+            - name: "AC Mode"
+              unique_id: "<deviceID>acMode"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.acMode | int }}"
+              device: 
+                name: "SolarFlow"
+                identifiers: "<EurePVHubSeriennummer>"
+                manufacturer: "Zendure"
+                model: "SmartPV Hub 1200 Controller"
+
             - name: "Batterie <Nr> maxTemp"
               unique_id: "<deviceID>Batterie<Nr>maxTemp"
               state_topic: "<appKey>/<deviceID>/state"
@@ -613,6 +634,17 @@ Depending on how far you have gone in Home Assistant, there are now several ways
                 identifiers: "<YourPVHubSerialNumber>"
                 manufacturer: "Zendure"
                 model: "SmartPV Hub 1200 Controller"
+
+             - name: "Hyper Tmp"
+               unique_id: "<deviceID>hyperTmp"
+               state_topic: "<appKey>/<deviceID>/state"
+               unit_of_measurement: "°C"
+               value_template: "{{ value_json.hyperTmp | float / 10 - 273.15 }}"
+               device: 
+                 name: "SolarFlow"
+                 identifiers: "<EurePVHubSeriennummer>"
+                 manufacturer: "Zendure"
+                 model: "SmartPV Hub 1200 Controller"
 
             # Ace 1500 only
             - name: "DC Output Power"
@@ -845,7 +877,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
                         qos: "0"
                         topic: <appKey>/<deviceID>/state
                         payload: "{\"solarPower2\":0}"
-          mode: single
+          mode: parallel
           ```
         + I have added `state_class: measurement` to _Solar Input Power_, _Pack Input Power_, _Output Pack Power_ and _Output Home Power_ so that Home Assistant can also calculate with these. I don't know if this is really necessary at the moment. However, in order to be able to use the values in the energy dashboard, they still have to be integrated into a consumption value (power times time). For this purpose, there is the _Riemann Sum Integral Sensor_ in the Help section of Home Assistant. I have set the method to `Left` and the metric prefix to `Kilo`. Once you have run through a few values, you can use them in the Energy Dashboard.
 

@@ -110,7 +110,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           | autoRecover | Automatisches Rücksetzen des Bypass-Modus (0: Aus 1: Ein) | Schalter | Ja |
           | sn | Seriennummer des Hub/Hyper | Sensor | Nein |
           | heatState | Batterieheizung AB2000 und S-Serie (0: Aus, 1: Ein) | Sensor | Nein |
-          | acMode | Funktion nicht bekannt. Steht bei mir dauerhaft auf 2 | Sensor | Nein |
+          | acMode | AC-Modus (2: Entladen, 1: Laden) | Sensor | Nein |
         
           Spezielle Hyper 2000 und Ace 1500 Sensoren und Schalter:
 

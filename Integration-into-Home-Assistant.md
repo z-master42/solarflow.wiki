@@ -110,7 +110,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
           | autoRecover | Automatic reset of bypass mode (0: Off 1: On) | Switch | Yes |
           | sn | Serial number of the Hub/Hyper | Sensor | No |
           | heatState | Battery heater AB2000 and S series (0: Off, 1: On) | Sensor | No |
-          | acMode | Function not known. Permanently set to 2 | Sensor | No |
+          | acMode | AC mode (2: Discharge, 1: Charge) | Sensor | No |
         
           Special Hyper 2000 and Ace 1500 sensors and switches:
 

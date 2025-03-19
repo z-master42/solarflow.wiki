@@ -46,7 +46,7 @@ If you have not made any mistakes, an answer should appear as follows:
 
 Instead of the placeholders, you will find your 'appKey' and your 'appSecret'. Both are letter-number combinations.
 ### Setting up MQTT in Home Assistant
-Depending on how far you have gone in Home Assistant, there are now several ways to reach your goal.
+Depending on how far you have already explored Home Assistant, there are now several ways to reach your goal. However, I generally recommend the variant with your own MQTT broker and manually created entities.
 
 1. **Option: No MQTT device connected to Home Assistant yet**
    
@@ -65,7 +65,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
    Problem: Only one MQTT integration can be installed in Home Assistant.
    
    Solution: You have to build a bridge to the MQTT broker from Zendure.
-   There are two ways to proceed. Either you let Home Assistant create all available sensors automatically or you add them manually. First of all: I added mine manually, so I had the option of adapting them at the same time.
+   There are also two ways to proceed. You can either let Home Assistant create all available sensors automatically or you can add them manually. First of all: I added mine manually, so I had the option of customizing them. It also happened more often that entities were created multiple times in Home Assistant over time.
    1. **Check beforehand**
       + In order to check whether the Zendure broker is transmitting data from your SolarFlow at all, you can use the programme [MQTT-Explorer](http://mqtt-explorer.com/), which is available for the most common operating systems.
       + Create a new connection with your access data (`appKey`, `appSecret`, `mqttUrl`) as shown in the screenshot.
@@ -185,12 +185,12 @@ Depending on how far you have gone in Home Assistant, there are now several ways
       topic # in 0 homeassistant/sensor/<appKey>/ <appKey>/sensor/device/
       topic # in 0 homeassistant/switch/<appKey>/ <appKey>/switch/device/
       ```
-      **Note**: This will only create entities/sensors for you. No dedicated device containing the entities/sensors will be created. This means that you will only find the individual entities if you search for them by their respective names.
+      **Note**: This will only create entities/sensors for you. No dedicated device containing the entities/sensors will be created. This means that you can only find the individual entities if you search for them by their respective names. In addition, as already mentioned, the number of entities created over time has increased.
 
       Now continue upstairs from where you just jumped off.
    4. **Manual insertion**
 
-      The manual creation of entities is done in Home Assistant via `configuration.yaml`. This is located in the `config` directory. You can also access this via Samba. However, the way via the File Editor Addon is just as good. In this addon, the inserted code is marked in colour for better readability and if there are formatting or syntax errors, these are displayed directly. In general, you can write everything in the `configuration.yaml`. Over time, however, it becomes a bit confusing, as everything is written one below the other in a text file. It is better to store the corresponding configurations in new files.
+      The manual creation of entities is done in Home Assistant via `configuration.yaml`. This is located in the `config` directory. You can also access this via Samba. However, the way via the File Editor Addon or the Studio Code Server Addon is just as good. In these addons, the inserted code is marked in colour for better readability and if there are formatting or syntax errors, these are displayed directly. In general, you can write everything in the `configuration.yaml`. Over time, however, it becomes a bit confusing, as everything is written one below the other in a text file. It is better to store the corresponding configurations in new files.
       + Open your `configuration.yaml`.
       + Add a new line under the following block, which is located at the beginning of the file: `mqtt: !include mqtt.yaml`.
         
@@ -205,270 +205,220 @@ Depending on how far you have gone in Home Assistant, there are now several ways
       + Replace everything between <> **including the <>** with your own data. There must be no more <>.
         
         ```yaml
-           # The final entity names are made up of the sensor name and the device name
-           # For the first sensor here: SolarFlow Hub State (sensor.solarflow_hub_state)
-           # NOTE: The following comments must be removed before use!
-           sensor:
-             - name: "Hub State"
-               unique_id: "<deviceID>hubState"
-               state_topic: "<appKey>/<deviceID>/state"
-               value_template: "{{ value_json.hubState | int }}"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
+          # The final entity names are made up of the sensor name and the device name
+          # For the first sensor here SolarFlow Hub State (sensor.solarflow_hub_state)
+          sensor:
+            - name: "Hub State"
+              unique_id: "<deviceID>hubState"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{% if value_json.hubState == 0 %}Standby{%elif value_json.hubState == 1 %}Switch off{%endif%}"
+              icon: mdi:vector-link
+              device_class: "enum"
+              options: ['Standby','Switch off']
+              # The entire device block only needs to be specified once, so only identifiers are available for the following entities
+              device: 
+                name: "SolarFlow" 
+                identifiers: "<YourPVHubserialnumber>"
+                manufacturer: "Zendure"
+                # Adapt to your model if necessary
+                model: "SmartPV Hub 1200 Controller"
 
-             - name: "Solar Input Power"
-               unique_id: "<deviceID>solarInputPower"
-               state_topic: "<appKey>/<deviceID>/state"
-               unit_of_measurement: "W"
-               device_class: "power"
-               value_template: >
-                 {% if states('sensor.solarflow_solar_input_power') not in ['unknown'] %} # Must be adapted to your entity name if necessary. Remove comment afterwards
-                   {{ int(value_json.solarInputPower, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
-               state_class: "measurement"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-      
-             - name: "Pack Input Power"
-               unique_id: "<deviceID>packInputPower"
-               state_topic: "<appKey>/<deviceID>/state"
-               unit_of_measurement: "W"
-               device_class: "power"
-               value_template: >
-                 {% if states('sensor.solarflow_pack_input_power') not in ['unknown'] %} # Must be adapted to your entity name if necessary. Remove comment afterwards
-                   {{ int(value_json.packInputPower, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
-               state_class: "measurement"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-      
-             - name: "Output Pack Power"
-               unique_id: "<deviceID>outputPackPower"
-               state_topic: "<appKey>/<deviceID>/state"
-               unit_of_measurement: "W"
-               device_class: "power"
-               value_template: >
-                 {% if states('sensor.solarflow_output_pack_power') not in ['unknown'] %} # Must be adapted to your entity name if necessary. Remove comment afterwards
-                   {{ int(value_json.outputPackPower, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
-               state_class: "measurement"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-      
-             - name: "Output Home Power"
-               unique_id: "<deviceID>outputHomePower"
-               state_topic: "<appKey>/<deviceID>/state"
-               unit_of_measurement: "W"
-               device_class: "power"
-               value_template: >
-                 {% if states('sensor.solarflow_output_home_power') not in ['unknown'] %} # Must be adapted to your entity name if necessary. Remove comment afterwards
-                   {{ int(value_json.outputHomePower, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
-               state_class: "measurement"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-      
-             - name: "Output Limit"
-               unique_id: "<deviceID>outputLimit"
-               state_topic: "<appKey>/<deviceID>/state"
-               value_template: "{{ value_json.outputLimit | int }}"
-               unit_of_measurement: "W"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-    
-             - name: "Input Limit"
-               unique_id: "<deviceID>inputLimit"
-               state_topic: "<appKey>/<deviceID>/state"
-               value_template: "{{ value_json.inputLimit | int }}"
-               unit_of_measurement: "W"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-    
-             - name: "Remain Out Time"
-               unique_id: "<deviceID>remainOutTime"
-               state_topic: "<appKey>/<deviceID>/state"
-               value_template: "{{ value_json.remainOutTime | int }}"
-               device_class: "duration"
-               unit_of_measurement: "min"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-    
-             - name: "Remain Input Time"
-               unique_id: "<deviceID>remainInputTime"
-               state_topic: "<appKey>/<deviceID>/state"
-               value_template: "{{ value_json.remainInputTime | int }}"
-               device_class: "duration"
-               unit_of_measurement: "min"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-    
-             - name: "Pack State"
-               unique_id: "<deviceID>packState"
-               state_topic: "<appKey>/<deviceID>/state"
-               value_template: "{{ value_json.packState | int }}"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-    
-             - name: "Pack Num"
-               unique_id: "<deviceID>packNum"
-               state_topic: "<appKey>/<deviceID>/state"
-               value_template: "{{ value_json.packNum | int }}"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-    
-             - name: "Electric Level"
-               unique_id: "<deviceID>electricLevel"
-               state_topic: "<appKey>/<deviceID>/state"
-               unit_of_measurement: "%"
-               device_class: "battery"
-               value_template: "{{ value_json.electricLevel | int }}"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-    
-             - name: "SOC Set"
-               unique_id: "<deviceID>socSet"
-               state_topic: "<appKey>/<deviceID>/state"
-               unit_of_measurement: "%"
-               value_template: "{{ value_json.socSet | int / 10 }}"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<YourPVHubSerialNumber>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
-        
+            - name: "Solar Input Power"
+              unique_id: "<deviceID>solarInputPower"
+              state_topic: "<appKey>/<deviceID>/state"
+              unit_of_measurement: "W"
+              device_class: "power"
+              value_template: >
+                {% if states('sensor.solarflow_solar_input_power') not in ['unknown'] %}  {# Must be adapted to your entity name if necessary. #}
+                  {{ int(value_json.solarInputPower, 0) }}
+                {% else %}
+                  {{ int(0) }}
+                {% endif %}
+              state_class: "measurement"
+              icon: mdi:solar-panel
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+              
+            - name: "Pack Input Power"
+              unique_id: "<deviceID>packInputPower"
+              state_topic: "<appKey>/<deviceID>/state"
+              unit_of_measurement: "W"
+              device_class: "power"
+              value_template: >
+                {% if states('sensor.solarflow_pack_input_power') not in ['unknown'] %} {# Must be adapted to your entity name if necessary. #}
+                  {{ int(value_json.packInputPower, 0) }}
+                {% else %}
+                  {{ int(0) }}
+                {% endif %}
+              state_class: "measurement"
+              icon: mdi:battery-arrow-down-outline
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+              
+            - name: "Output Pack Power"
+              unique_id: "<deviceID>outputPackPower"
+              state_topic: "<appKey>/<deviceID>/state"
+              unit_of_measurement: "W"
+              device_class: "power"
+              value_template: >
+                {% if states('sensor.solarflow_output_pack_power') not in ['unknown'] %} {# Must be adapted to your entity name if necessary. #}
+                  {{ int(value_json.outputPackPower, 0) }}
+                {% else %}
+                  {{ int(0) }}
+                {% endif %}
+              state_class: "measurement"
+              icon: mdi:battery-arrow-up-outline
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+              
+            - name: "Output Home Power"
+              unique_id: "<deviceID>outputHomePower"
+              state_topic: "<appKey>/<deviceID>/state"
+              unit_of_measurement: "W"
+              device_class: "power"
+              value_template: >
+                {% if states('sensor.solarflow_output_home_power') not in ['unknown'] %} {# Must be adapted to your entity name if necessary. #}
+                  {{ int(value_json.outputHomePower, 0) }}
+                {% else %}
+                  {{ int(0) }}
+                {% endif %}
+              state_class: "measurement"
+              icon: mdi:home-import-outline
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+              
+            - name: "Output Limit"
+              unique_id: "<deviceID>outputLimit"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.outputLimit | int }}"
+              unit_of_measurement: "W"
+              icon: mdi:home-lightning-bolt-outline
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+                
+            - name: "Input Limit"
+              unique_id: "<deviceID>inputLimit"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.inputLimit | int }}"
+              unit_of_measurement: "W"
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+            
+            - name: "Remain Out Time"
+              unique_id: "<deviceID>remainOutTime"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.remainOutTime | int }}"
+              device_class: "duration"
+              unit_of_measurement: "min"
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+            
+            - name: "Remain Input Time"
+              unique_id: "<deviceID>remainInputTime"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.remainInputTime | int }}"
+              device_class: "duration"
+              unit_of_measurement: "min"
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+            
+            - name: "Pack State"
+              unique_id: "<deviceID>packState"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{% if value_json.packState == 0 %}Standby{%elif value_json.packState == 1 %}Charge{%elif value_json.packState == 2 %}Discharge{%endif%}"
+              device_class: "enum"
+              options: ['Standby','Charge','Discharge']
+              icon: mdi:battery-sync-outline
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+            
+            - name: "Pack Num"
+              unique_id: "<deviceID>packNum"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.packNum | int }}"
+              icon: mdi:battery-check-outline
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+            
+            - name: "Electric Level"
+              unique_id: "<deviceID>electricLevel"
+              state_topic: "<appKey>/<deviceID>/state"
+              unit_of_measurement: "%"
+              device_class: "battery"
+              value_template: "{{ value_json.electricLevel | int }}"
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+            
+            - name: "SOC Set"
+              unique_id: "<deviceID>socSet"
+              state_topic: "<appKey>/<deviceID>/state"
+              unit_of_measurement: "%"
+              value_template: "{{ value_json.socSet | int / 10 }}"
+              icon: mdi:battery-plus
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+                
             - name: "Inverse Max Power"
               unique_id: "<deviceID>inverseMaxPower"
               state_topic: "<appKey>/<deviceID>/state"
               value_template: "{{ value_json.inverseMaxPower | int }}"
               unit_of_measurement: "W"
+              icon: mdi:flash-alert
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
-      
-            - name: "WiFi State"
-              unique_id: "<deviceID>wifiState"
-              state_topic: "<appKey>/<deviceID>/state"
-              value_template: >
-                {% if (value_json.wifiState | is_defined) %}
-                  {{ value_json.wifiState | abs() }}
-                {% endif %}
-              device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller
+                identifiers: "<YourPVHubserialnumber>"
 
             - name: "Solar Power 1"
               unique_id: "<deviceID>solarPower1"
               state_topic: "<appKey>/<deviceID>/state"
-               value_template: >
-                 {% if states('sensor.solarflow_solar_power_1') not in ['unknown'] %} # Must be adapted to your entity name if necessary. Remove comment afterwards
-                   {{ int(value_json.solarPower1, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
+              value_template: >
+                {% if states('sensor.solarflow_solar_power_1') not in ['unknown'] %} {# Must be adapted to your entity name if necessary. #}
+                  {{ int(value_json.solarPower1, 0) }}
+                {% else %}
+                  {{ int(0) }}
+                {% endif %}
               unit_of_measurement: "W"
               device_class: "power"
               state_class: "measurement"
+              icon: mdi:solar-panel
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             - name: "Solar Power 2"
               unique_id: "<deviceID>solarPower2"
               state_topic: "<appKey>/<deviceID>/state"
-               value_template: >
-                 {% if states('sensor.solarflow_solar_power_2') not in ['unknown'] %} # Must be adapted to your entity name if necessary. Remove comment afterwards
-                   {{ int(value_json.solarPower2, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
+              value_template: >
+                {% if states('sensor.solarflow_solar_power_2') not in ['unknown'] %} {# Must be adapted to your entity name if necessary. #}
+                  {{ int(value_json.solarPower2, 0) }}
+                {% else %}
+                  {{ int(0) }}
+                {% endif %}
               unit_of_measurement: "W"
               device_class: "power"
               state_class: "measurement"
+              icon: mdi:solar-panel
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             - name: "Pass Mode"
               unique_id: "<deviceID>passMode"
               state_topic: "<appKey>/<deviceID>/state"
               value_template: "{{ value_json.passMode | int }}"
+              value_template: "{% if value_json.passMode == 0 %}Automatic{%elif value_json.passMode == 1 %}Always off{%elif value_json.passMode == 2 %}Always on{%endif%}"
+              device_class: "enum"
+              options: ['Automatic','Always off','Always on']
+              icon: mdi:auto-mode
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
-
-            - name: "Heat State"
-              unique_id: "<deviceID>heatState"
-              state_topic: "<appKey>/<deviceID>/state"
-              value_template: "{{ value_json.heatState | int }}"
-              device: 
-                name: "SolarFlow"
-                identifiers: "<EurePVHubSeriennummer>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             - name: "AC Mode"
               unique_id: "<deviceID>acMode"
               state_topic: "<appKey>/<deviceID>/state"
-              value_template: "{{ value_json.acMode | int }}"
+              value_template: "{% if value_json.acMode == 2 %}Discharge{%elif value_json.acMode == 1 %}Charge{%endif%}"
+              options: ['Discharge','Charge']
+              device_class: "enum"
+              icon: mdi:current-ac
               device: 
-                name: "SolarFlow"
-                identifiers: "<EurePVHubSeriennummer>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             - name: "Batterie <Nr> maxTemp"
               unique_id: "<deviceID>Batterie<Nr>maxTemp"
@@ -476,7 +426,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               value_template: >
                 {% if (value_json.packData | is_defined) %}
                   {% for i in value_json.packData %}
-                    {% if i.sn == "<YourBatterySerialNumber>" %}
+                    {% if i.sn == "<YourBatteryserialnumber>" %}
                       {{ (i.maxTemp | float - 273.15) | round(2) }}
                     {% endif %}
                   {% endfor %}
@@ -484,10 +434,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               unit_of_measurement: "°C"
               device_class: "temperature"
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             - name: "Batterie <Nr> maxVol"
               unique_id: "<deviceID>Batterie<Nr>maxVol"
@@ -495,18 +442,16 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               value_template: >
                 {% if (value_json.packData | is_defined) %}
                   {% for i in value_json.packData %}
-                    {% if i.sn == "<YourBatterySerialNumber>" %}
+                    {% if i.sn == "<YourBatteryserialnumber>" %}
                       {{ i.maxVol | float / 100 }}
                     {% endif %}
                   {% endfor %}
                 {% endif %}
               unit_of_measurement: "V"
               device_class: "voltage"
+              icon: mdi:alpha-v-circle-outline
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             - name: "Batterie <Nr> minVol"
               unique_id: "<deviceID>Batterie<Nr>minVol"
@@ -514,18 +459,16 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               value_template: >
                 {% if (value_json.packData | is_defined) %}
                   {% for i in value_json.packData %}
-                    {% if i.sn == "<YourBatterySerialNumber>" %}
+                    {% if i.sn == "<YourBatteryserialnumber>" %}
                       {{ i.minVol | float / 100 }}
                     {% endif %}
                   {% endfor %}
                 {% endif %}
               unit_of_measurement: "V"
               device_class: "voltage"
+              icon: mdi:alpha-v-circle-outline
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             - name: "Batterie <Nr> socLevel"
               unique_id: "<deviceID>Batterie<Nr>socLevel"
@@ -533,7 +476,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               value_template: >
                 {% if (value_json.packData | is_defined) %}
                   {% for i in value_json.packData %}
-                    {% if i.sn == "<YourBatterySerialNumber>" %}
+                    {% if i.sn == "<YourBatteryserialnumber>" %}
                       {{ i.socLevel | int }}
                     {% endif %}
                   {% endfor %}
@@ -541,11 +484,33 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               unit_of_measurement: "%"
               device_class: "battery"
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
-      
+                identifiers: "<YourPVHubserialnumber>"
+                
+          binary_sensor:
+            - name: "WiFi State"
+              unique_id: "<deviceID>wifiState"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: >
+                {% if (value_json.wifiState | is_defined) %}
+                  {{ value_json.wifiState | abs() }}
+                {% endif %}
+              payload_on: '1'
+              payload_off: '0'
+              device_class: "connectivity"
+              entity_category: diagnostic
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+                  
+            - name: "Heat State"
+              unique_id: "<deviceID>heatState"
+              state_topic: "<appKey>/<deviceID>/state"
+              value_template: "{{ value_json.heatState | int }}"
+              payload_on: '1'
+              payload_off: '0'
+              icon: mdi:heating-coil
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
+              
           switch:
             - unique_id: "<deviceID>masterSwitch"
               state_topic: "<appKey>/<deviceID>/state"
@@ -553,15 +518,13 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               command_topic: "<appKey>/<deviceID>/masterSwitch/set"
               name: "Master Switch"
               device_class: "switch"
+              icon: mdi:gesture-tap-button
               value_template: "{{ value_json.masterSwitch | default('') }}"
               payload_on: true
               payload_off: false
               state_on: true
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             - unique_id: "<deviceID>buzzerSwitch"
               state_topic: "<appKey>/<deviceID>/state"
@@ -569,31 +532,27 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               command_topic: "<appKey>/<deviceID>/buzzerSwitch/set"
               name: "Buzzer Switch"
               device_class: "switch"
+              icon: mdi:bullhorn-outline
               value_template: "{{ value_json.buzzerSwitch | default('') }}"
               payload_on: true
               payload_off: false
               state_on: true
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
-            - unique_id: "<deviceID>autoRevover"
+            - unique_id: "<deviceID>autoRecover"
               state_topic: "<appKey>/<deviceID>/state"
               state_off: false
-              command_topic: "<appKey>/<deviceID>/autoRevover/set"
+              command_topic: "<appKey>/<deviceID>/autoRecover/set"
               name: "Auto Recover"
               device_class: "switch"
-              value_template: "{{ value_json.autoRevover | default('') }}"
+              icon: mdi:restore
+              value_template: "{{ value_json.autoRecover | default('') }}"
               payload_on: true
               payload_off: false
               state_on: true
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
         ```
       + If necessary for Hyper 2000 and Ace 1500 then additionally:
         ```yaml
@@ -601,69 +560,58 @@ Depending on how far you have gone in Home Assistant, there are now several ways
             - name: "Grid Input Power"
               unique_id: "<deviceID>gridInputPower"
               state_topic: "<appKey>/<deviceID>/state"
-               value_template: >
-                 {% if states('sensor.solarflow_grid_input_power') not in ['unknown'] %}
-                   {{ int(value_json.gridInputPower, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
+              value_template: >
+                {% if states('sensor.solarflow_grid_input_power') not in ['unknown'] %}
+                  {{ int(value_json.gridInputPower, 0) }}
+                {% else %}
+                  {{ int(0) }}
+                {% endif %}
               unit_of_measurement: "W"
               device_class: "power"
               state_class: "measurement"
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
-            
+                identifiers: "<YourPVHubserialnumber>"
+                    
             # Hyper 2000 only
             - name: "AC Output Power"
               unique_id: "<deviceID>acOutputPower"
               state_topic: "<appKey>/<deviceID>/state"
-               value_template: >
-                 {% if states('sensor.solarflow_ac_output_power') not in ['unknown'] %}
-                   {{ int(value_json.acOutputPower, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
+                value_template: >
+                  {% if states('sensor.solarflow_ac_output_power') not in ['unknown'] %}
+                    {{ int(value_json.acOutputPower, 0) }}
+                  {% else %}
+                    {{ int(0) }}
+                  {% endif %}
               unit_of_measurement: "W"
               device_class: "power"
               state_class: "measurement"
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
-             - name: "Hyper Tmp"
-               unique_id: "<deviceID>hyperTmp"
-               state_topic: "<appKey>/<deviceID>/state"
-               unit_of_measurement: "°C"
-               value_template: "{{ value_json.hyperTmp | float / 10 - 273.15 }}"
-               device: 
-                 name: "SolarFlow"
-                 identifiers: "<EurePVHubSeriennummer>"
-                 manufacturer: "Zendure"
-                 model: "SmartPV Hub 1200 Controller"
+            - name: "Hyper Tmp"
+              unique_id: "<deviceID>hyperTmp"
+              state_topic: "<appKey>/<deviceID>/state"
+              unit_of_measurement: "°C"
+              device_class: "temperature"
+              value_template: "{{ value_json.hyperTmp | float / 10 - 273.15 }}"
+              device: 
+                identifiers: "<YourPVHubserialnumber>"
 
             # Ace 1500 only
             - name: "DC Output Power"
               unique_id: "<deviceID>dcOutputPower"
               state_topic: "<appKey>/<deviceID>/state"
-               value_template: >
-                 {% if states('sensor.solarflow_dc_output_power') not in ['unknown'] %}
-                   {{ int(value_json.dcOutputPower, 0) }}
-                 {% else %}
-                   {{ int(0) }}
-                 {% endif %}
+              value_template: >
+                {% if states('sensor.solarflow_dc_output_power') not in ['unknown'] %}
+                  {{ int(value_json.dcOutputPower, 0) }}
+                {% else %}
+                  {{ int(0) }}
+                {% endif %}
               unit_of_measurement: "W"
               device_class: "power"
               state_class: "measurement"
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             # To be added to the other switches
             - unique_id: "<deviceID>acSwitch"
@@ -672,15 +620,13 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               command_topic: "<appKey>/<deviceID>/acSwitch/set"
               name: "AC Switch"
               device_class: "switch"
+              icon: mdi:current-ac
               value_template: "{{ value_json.acSwitch | default('') }}"
               payload_on: true
               payload_off: false
               state_on: true
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
 
             # Ace 1500 only
             - unique_id: "<deviceID>dcSwitch"
@@ -689,15 +635,13 @@ Depending on how far you have gone in Home Assistant, there are now several ways
               command_topic: "<appKey>/<deviceID>/dcSwitch/set"
               name: "DC Switch"
               device_class: "switch"
+              icon: mdi:current-dc
               value_template: "{{ value_json.dcSwitch | default('') }}"
               payload_on: true
               payload_off: false
               state_on: true
               device: 
-                name: "SolarFlow"
-                identifiers: "<YourPVHubSerialNumber>"
-                manufacturer: "Zendure"
-                model: "SmartPV Hub 1200 Controller"
+                identifiers: "<YourPVHubserialnumber>"
         ```
       + Save the file.
       + Open the developer tools and check whether your configuration is error-free, then restart Home Assistant.
@@ -709,7 +653,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
         + I added a default value to all sensors in the `value_template` line. Due to the fact that only value changes are transmitted, Home Assistant writes a warning (`Template variable warning: 'dict object' has no attribute 'blablabla' when rendering '{{ value_json.blablabla }}'`) in your log for each sensor for which no value was included in the last data exchange, as Home Assistant expects to receive a value for each sensor. I have provided all power sensors with an additional check to see whether the sensor also has a value. If this is not the case, the sensor is initially set to 0 W. As the battery sensors in particular are not currently set to 0 W, I have created two small automations that implement this, as the batteries can only be charged or discharged. Previously, I had only set these sensors to the default value `int(0)`. This ensured that Home Assistant continued to display the last value until a new one was transmitted or that a sensor was also set to 0 if it was no longer updated. However, this no longer works, which is particularly annoying for battery sensors. Hence the new approach with automation, among other things. Certainly not the end of the line. I have also created an automation that sets a respective power sensor to 0 W after three minutes without a value change.
         + You can also find the automations as individual files in the code area.
         + Please also note that I use the "standard entity names" there. So if you name your sensors differently, you will have to adapt this accordingly in the automation, otherwise it will not work.
-        + [Here](https://github.com/z-master42/solarflow/issues/33#issuecomment-2497695500) you will find examples of extensions/improvements from the community for the following automation examples, in which the status of the batteries is also taken into account.
+        + [Here](https://github.com/z-master42/solarflow/issues/33#issuecomment-2497695500) and [Here](https://github.com/z-master42/solarflow/discussions/50) you will find examples of extensions/improvements from the community for the following automation examples, in which the status of the batteries is also taken into account.
 
           ```yaml
           alias: Battery charging
@@ -886,6 +830,7 @@ Depending on how far you have gone in Home Assistant, there are now several ways
         + _Output Limit_ and _Input Limit_ have been given the `unit_of_measurement: "W"`.
         + _Remain Input Time_ and _Remain Out Time_ have been given the `device_class: "duration"`. The transmitted value is the respective duration in minutes, so that the `unit_of_measurement: "min"` is. Due to the `device_class`, Home Assistant automatically converts this into a time specification in h:min:s.
         + _SOC Set_ is already specified by Zendure with `unit_of_measurement: "%"`, but the sensor then delivers e.g. 1000 % if the upper charge limit is 100 %. I have no idea why this should be the case. I have divided the value accordingly by 10.
+        + I have created entries that represent a certain state as `enum` as far as possible.
         + I have added a `device` block to all entries and used my serial number as a unique `identifier`. Through this block, Home Assistant knows that they are entities of the same device and creates this device accordingly, so that you can also find it under _Devices & Services_.
         + The Zendure broker also plays out two values for which there are no instructions. I have simply added them. These are `wifiState` and `inverseMaxPower`. What the first one represents should be clear. The second represents the maximum acceptable input power to the inverter.
         + Of course, you can already give each entity its own symbol here. Add an `icon` line for the respective entity, e.g. `icon: mdi:flash`.

@@ -402,7 +402,6 @@ Depending on how far you have already explored Home Assistant, there are now sev
             - name: "Pass Mode"
               unique_id: "<deviceID>passMode"
               state_topic: "<appKey>/<deviceID>/state"
-              value_template: "{{ value_json.passMode | int }}"
               value_template: "{% if value_json.passMode == 0 %}Automatic{%elif value_json.passMode == 1 %}Always off{%elif value_json.passMode == 2 %}Always on{%endif%}"
               device_class: "enum"
               options: ['Automatic','Always off','Always on']

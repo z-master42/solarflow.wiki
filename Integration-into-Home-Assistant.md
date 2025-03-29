@@ -90,7 +90,7 @@ Depending on how far you have already explored Home Assistant, there are now sev
           | remainOutTime | Remaining time until batteries are discharged in min. I do not know whether the discharge limit is taken into account | Sensor | Yes |
           | remainInputTime | Remaining time until batteries are charged in min. I do not know whether the charging limit is taken into account | Sensor | Yes |
           | socSet | (Upper) charge limit in % * 10 | Sensor | Yes|
-          | inputLimit | Function not known. Permanently set to 0 W | Sensor | No |
+          | inputLimit | Maximum power consumption from the mains (e.g. when AC charging with the Hyper 2000 or Ace 1500) | Sensor | No |
           | outputLimit | Maximum power output to the “house” (upper limit) in W | Sensor | Yes |
           | solarInputPower | Current solar power across all inputs in W | Sensor | Yes |
           | packInputPower | Current discharge power of the batteries in W | Sensor | Yes |

@@ -90,7 +90,7 @@ Je nachdem wie weit ihr euch in Home Assistant schon ausgetobt habt, gibt es nun
           | remainOutTime | Verbleibende Zeit bis Batterien entladen in min. Ob die Entladegrenze berücksichtigt wird, ist mir nicht bekannt | Sensor | Ja |
           | remainInputTime | Verbleibende Zeit bis Batterien geladen in  min. Ob die Ladegrenze berücksichtigt wird, ist mir nicht bekannt | Sensor | Ja |
           | socSet | (Obere) Ladegrenze in % * 10 | Sensor | Ja|
-          | inputLimit | Funktion nicht bekannt. Steht bei mir dauerhaft auf 0 W | Sensor | Nein |
+          | inputLimit | Maximale Leistungsaufnahme aus dem Netz (z. B. beim AC-Laden mit dem Hyper 2000 oder Ace 1500 | Sensor | Nein |
           | outputLimit | Maximale Leistungsabgabe ans "Haus" (Obergrenze) in W | Sensor | Ja |
           | solarInputPower | Aktuelle Solarleistung über alle Eingänge in W | Sensor | Ja |
           | packInputPower |  Aktuelle Entladeleistung der Batterien in W | Sensor | Ja |
